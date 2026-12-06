@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Příprava na zápočtovou písemku</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.res{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.7;overflow-x:auto;margin:8px 0}
+.zad{font-size:1.08rem;margin:18px 0 4px}
+.zad .t{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0}
+.vcap{font-size:.92rem;color:var(--muted);margin-top:4px}
+@media(max-width:600px){pre.res{white-space:pre-wrap;font-size:.86rem}}
+table.tt{border-collapse:collapse;font-family:var(--mono);margin:8px 0}
+table.tt th,table.tt td{border:1px solid var(--line);padding:3px 10px;text-align:center}
+table.tt tr.y td{background:var(--ok-soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/ulm-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Rozcestník</a> · <a href="0011-priklady-s-resenim.html">Příklady s řešením</a> · <a href="../reference/pravidla-prepisu.html">Pravidla přepisu</a> · <a href="../reference/rezoluce-postup.html">Tahák: rezoluce</a></nav>
+<header class="lesson">
+<div class="kicker">ULM · celý semestr · písemka</div>
+<h1>Příprava na zápočtovou písemku</h1>
+<p class="lede">Dvě varianty po 8 úlohách z cvičení 2 až 9. Počítej celý postup <b>do sešitu</b> a řešení otevři až potom.</p>
+</header>
+
+<div class="box rule"><b>Jak s tím pracovat</b><br>
+1. Vyber variantu a dej si na ni hodinu, bez taháku.<br>
+2. Každou úlohu napiš celou, i se zdůvodněním kroků.<br>
+3. Pak otevři řešení a porovnej řádek po řádku.</div>
+<div class="box trap"><b>Řešení tady je jedna z možností.</b> Jiný zápis může být taky správně: jiná písmena pro konstanty, jiné pořadí klauzulí, jiné pořadí rezolucí, x₁ místo x. Když máš jiný postup a nevíš, jestli je dobře, vyfoť ho a nech si ho zkontrolovat AI.</div>
+
+<div class="tabs"><a href="#varianta-a">Varianta A</a><a href="#varianta-b">Varianta B</a></div>
+
+<h2 id="varianta-a">Varianta A</h2>
+
+<p class="zad"><span class="t">1. Sémantický spor (cv2)</span>Rozhodněte sémantickým sporem, zda je formule tautologie: <span class="f">[(p ⊃ q) ∧ (q ⊃ r)] ⊃ (p ⊃ r)</span></p>
+<details class="recall"><summary>Řešení</summary>
+<p>Předpokládám, že formule tautologie není, tedy že je někdy nepravdivá:</p>
+<pre class="res">1. [(p ⊃ q) ∧ (q ⊃ r)] ⊃ (p ⊃ r)  = 0
+2. (p ⊃ q) ∧ (q ⊃ r) = 1,  p ⊃ r = 0     implikace je 0 jen jako 1 ⊃ 0
+3. p = 1,  r = 0                          z p ⊃ r = 0
+4. p ⊃ q = 1,  q ⊃ r = 1                  konjunkce je 1, obě části jsou 1
+5. p = 1 a p ⊃ q = 1   →  q = 1
+6. q = 1 a q ⊃ r = 1   →  r = 1,  ale z řádku 3 je r = 0   SPOR</pre>
+<p>Nepravdivá být nemůže, formule je <b>tautologie</b>.</p></details>
+
+<p class="zad"><span class="t">2. Normální formy (cv3)</span>Najděte pomocí tabulky UDNF a UKNF formule <span class="f">(p ⊃ q) ∧ (q ⊃ r)</span>. Je formule splnitelná, tautologie, nebo kontradikce?</p>
+<details class="recall"><summary>Řešení</summary>
+<table class="tt"><tr><th>p</th><th>q</th><th>r</th><th>p ⊃ q</th><th>q ⊃ r</th><th>F</th></tr>
+<tr class="y"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr class="y"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr class="y"><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr class="y"><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr></table>
+<p><b>UDNF</b> z řádků s F = 1. Proměnná s 1 zůstane, s 0 dostane ¬, spojené ∧:</p>
+<pre class="res">(p ∧ q ∧ r) ∨ (¬p ∧ q ∧ r) ∨ (¬p ∧ ¬q ∧ r) ∨ (¬p ∧ ¬q ∧ ¬r)</pre>
+<p><b>UKNF</b> z řádků s F = 0, naopak: proměnná s 1 dostane ¬, s 0 zůstane, spojené ∨:</p>
+<pre class="res">(¬p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ ¬r) ∧ (¬p ∨ q ∨ r) ∧ (p ∨ ¬q ∨ r)</pre>
+<p>Ve sloupci F jsou jedničky i nuly, formule je <b>splnitelná</b>, není tautologie ani kontradikce.</p></details>
+
+<p class="zad"><span class="t">3. Rezoluce ve výrokové logice (cv4)</span>Ověřte rezolucí: Jestliže prší, je silnice mokrá. Jestliže je silnice mokrá, jezdím pomalu. Nejezdím pomalu. ⟶ Neprší.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">p = prší, m = silnice je mokrá, j = jezdím pomalu
+P1: p ⊃ m      P2: m ⊃ j      P3: ¬j      Z: ¬p      ¬Z: p
+
+1. ¬p ∨ m      P1
+2. ¬m ∨ j      P2
+3. ¬j          P3
+4. p           negovaný závěr
+5. m           1 + 4
+6. j           2 + 5
+7. #           3 + 6</pre>
+<p>Vyšla prázdná klauzule, úsudek je <b>platný</b>.</p></details>
+
+<p class="zad"><span class="t">4. Množiny a relace (cv5)</span>a) X = {a, {a}}, Y = {a, {b}, c}. Určete X ∪ Y, X ∩ Y, X \ Y a potenční množinu P(X) s její mohutností.<br>b) Určete vlastnosti relace R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)} na A = {1, 2, 3}: reflexivní, symetrická, antisymetrická, tranzitivní.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">a) X ∪ Y = {a, {a}, {b}, c}
+   X ∩ Y = {a}              {a} a {b} jsou jiné prvky než a
+   X \ Y = {{a}}
+   P(X) = {∅, {a}, {{a}}, {a, {a}}},   |P(X)| = 2² = 4
+
+b) reflexivní      ANO   (1,1), (2,2), (3,3) tam jsou
+   symetrická      NE    (1,2) tam je, (2,1) ne
+   antisymetrická  ANO   žádná dvojice tam není oběma směry
+   tranzitivní     NE    (1,2) a (2,3) tam jsou, (1,3) chybí</pre></details>
+
+<p class="zad"><span class="t">5. Formalizace a negace (cv6)</span>Formalizujte v PL1 a formálně i slovně negujte:<br>a) Všichni studenti jsou pilní.<br>b) Někdo zná všechny.<br>c) Každý student má rád nějakého učitele.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">a) ∀x(S(x) ⊃ P(x))
+   ¬: ∃x(S(x) ∧ ¬P(x))                 Někteří studenti nejsou pilní.
+
+b) ∃x∀y Z(x, y)
+   ¬: ∀x∃y ¬Z(x, y)                    Každý někoho nezná.
+
+c) ∀x(S(x) ⊃ ∃y(U(y) ∧ R(x, y)))
+   ¬: ∃x(S(x) ∧ ∀y(U(y) ⊃ ¬R(x, y)))   Některý student nemá rád žádného učitele.</pre>
+<p>Negace jde dovnitř: ∀ se otočí na ∃, ∃ na ∀, ¬(A ⊃ B) = A ∧ ¬B, ¬(A ∧ B) se přepíše na A ⊃ ¬B.</p></details>
+
+<p class="zad"><span class="t">6. Vennovy diagramy (cv7)</span>Všichni programátoři (P) pijí kávu (K). Někteří studenti (S) jsou programátoři. ⟶ Někteří studenti pijí kávu.</p>
+<details class="recall"><summary>Řešení</summary>
+<div class="vg"><div id="va6"></div></div>
+<pre class="res">P1: ∀x(P(x) ⊃ K(x))   šedě P mimo K
+P2: ∃x(S(x) ∧ P(x))   × do S ∩ P; část mimo K je šedá, × jde do P ∩ K ∩ S
+Z:  ∃x(S(x) ∧ K(x))   v S ∩ K je ×</pre>
+<p>Úsudek je <b>platný</b>.</p></details>
+
+<p class="zad"><span class="t">7. Skolemizace a unifikace (cv8)</span>a) Převeďte na klauzule: <span class="f">∀x∃y∀z∃w(P(x, y) ⊃ Q(z, w))</span><br>b) Unifikujte <span class="f">P(x, g(y), a)</span> a <span class="f">P(f(z), g(f(z)), z)</span>.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">a) k4: ∀x∃y∀z∃w(¬P(x, y) ∨ Q(z, w))
+   k7: y → f(x)       před ∃y je jen ∀x
+       w → g(x, z)    před ∃w jsou ∀x a ∀z
+   klauzule:  ¬P(x, f(x)) ∨ Q(z, g(x, z))
+
+b) x proti f(z)        → x/f(z)
+   g(y) proti g(f(z))  → dovnitř: y/f(z)
+   a proti z           → z/a
+   σ = {x/f(a), y/f(a), z/a}
+   oba:  P(f(a), g(f(a)), a)</pre></details>
+
+<p class="zad"><span class="t">8. Rezoluce v PL1 (cv9)</span>Ověřte rezolucí: Každý, kdo se učí (U), projde (P). Někteří studenti (S) se učí. ⟶ Někteří studenti projdou.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">P1: ∀x(U(x) ⊃ P(x))
+P2: ∃x(S(x) ∧ U(x))
+Z:  ∃x(S(x) ∧ P(x))      ¬Z: ∀x(¬S(x) ∨ ¬P(x))
+
+1. ¬U(x) ∨ P(x)     P1
+2. S(a)             P2, x → a
+3. U(a)             P2
+4. ¬S(y) ∨ ¬P(y)    ¬Z
+5. P(a)             1 + 3, x/a
+6. ¬P(a)            2 + 4, y/a
+7. #                5 + 6</pre>
+<p>Vyšla #, úsudek je <b>platný</b>.</p></details>
+
+<h2 id="varianta-b">Varianta B</h2>
+
+<p class="zad"><span class="t">1. Sémantický spor (cv2)</span>Ověřte sémantickým sporem: Jestliže prší, beru si deštník. Beru si deštník. ⟶ Prší.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">p = prší, d = beru si deštník
+P1: p ⊃ d      P2: d      Z: p
+
+Předpokládám, že úsudek neplatí: předpoklady 1, závěr 0.
+1. p ⊃ d = 1,  d = 1,  p = 0
+2. p ⊃ d = 0 ⊃ 1 = 1      sedí, spor nevznikl</pre>
+<p>Spor nevyšel, úsudek je <b>neplatný</b>. Protipříklad: p = 0, d = 1. Neprší, a deštník si přesto beru.</p></details>
+
+<p class="zad"><span class="t">2. Normální formy (cv3)</span>Najděte pomocí tabulky UDNF a UKNF formule <span class="f">(p ∨ q) ⊃ r</span>.</p>
+<details class="recall"><summary>Řešení</summary>
+<table class="tt"><tr><th>p</th><th>q</th><th>r</th><th>p ∨ q</th><th>F</th></tr>
+<tr class="y"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr class="y"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr class="y"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr class="y"><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr class="y"><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table>
+<pre class="res">UDNF: (p ∧ q ∧ r) ∨ (p ∧ ¬q ∧ r) ∨ (¬p ∧ q ∧ r) ∨ (¬p ∧ ¬q ∧ r) ∨ (¬p ∧ ¬q ∧ ¬r)
+UKNF: (¬p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ r) ∧ (p ∨ ¬q ∨ r)</pre>
+<p>UKNF má méně závorek, protože nul je méně. Formule je splnitelná.</p></details>
+
+<p class="zad"><span class="t">3. Rezoluce ve výrokové logice (cv4)</span>Ověřte rezolucí: Studuji nebo pracuji. Jestliže pracuji, mám peníze. Nemám peníze. ⟶ Studuji.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">s = studuji, w = pracuji, m = mám peníze
+1. s ∨ w       P1
+2. ¬w ∨ m      P2
+3. ¬m          P3
+4. ¬s          negovaný závěr
+5. w           1 + 4
+6. m           2 + 5
+7. #           3 + 6</pre>
+<p>Úsudek je <b>platný</b>.</p></details>
+
+<p class="zad"><span class="t">4. Množiny a relace (cv5)</span>a) A = {1, {1}, {1, 2}}. Určete |A| a |P(A)|. Platí {1} ∈ A? Platí {1} ⊆ A? Platí {2} ⊆ A?<br>b) Určete vlastnosti relace R = {(1, 2), (2, 1), (1, 1), (2, 2)} na A = {1, 2, 3}.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">a) |A| = 3            prvky jsou 1, {1}, {1, 2}
+   |P(A)| = 2³ = 8
+   {1} ∈ A   ANO      {1} je jeden z prvků
+   {1} ⊆ A   ANO      jediný prvek 1 je v A
+   {2} ⊆ A   NE       2 samotné prvkem A není
+
+b) reflexivní      NE    chybí (3,3)
+   symetrická      ANO   (1,2) i (2,1)
+   antisymetrická  NE    (1,2) i (2,1) a 1 ≠ 2
+   tranzitivní     ANO   (1,2),(2,1) → (1,1) je tam; (2,1),(1,2) → (2,2) je tam</pre></details>
+
+<p class="zad"><span class="t">5. Formalizace a negace (cv6)</span>Formalizujte a formálně i slovně negujte:<br>a) Žádný politik není upřímný.<br>b) Každý má někoho rád.<br>c) Jen studenti mají slevu.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">a) ∀x(P(x) ⊃ ¬U(x))
+   ¬: ∃x(P(x) ∧ U(x))          Některý politik je upřímný.
+
+b) ∀x∃y R(x, y)
+   ¬: ∃x∀y ¬R(x, y)            Někdo nemá rád nikoho.
+
+c) ∀x(L(x) ⊃ S(x))             kdo má slevu, je student
+   ¬: ∃x(L(x) ∧ ¬S(x))         Někdo má slevu a není student.</pre>
+<p>U „jen A jsou B“ je šipka obráceně: B ⊃ A.</p></details>
+
+<p class="zad"><span class="t">6. Vennovy diagramy (cv7)</span>Žádný pták (Pt) není savec (Sa). Někteří savci létají (L). ⟶ Někteří ptáci nelétají.</p>
+<details class="recall"><summary>Řešení</summary>
+<div class="vg"><div id="vb6"></div></div>
+<pre class="res">P1: ∀x(Pt(x) ⊃ ¬Sa(x))   šedě Pt ∩ Sa
+P2: ∃x(Sa(x) ∧ L(x))     × do Sa ∩ L; část v Pt je šedá, × jde mimo Pt
+Z:  ∃x(Pt(x) ∧ ¬L(x))    v Pt mimo L žádný × není</pre>
+<p>Úsudek je <b>neplatný</b>.</p></details>
+
+<p class="zad"><span class="t">7. Skolemizace a unifikace (cv8)</span>a) Převeďte na klauzule: <span class="f">∃x∀y(P(x, y) ∨ ∃z ¬Q(y, z))</span><br>b) Unifikujte <span class="f">Q(x, f(x))</span> a <span class="f">Q(g(y), y)</span>.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">a) k6: ∃x∀y∃z(P(x, y) ∨ ¬Q(y, z))
+   k7: x → a          před ∃x nic není
+       z → f(y)       před ∃z je ∀y
+   klauzule:  P(a, y) ∨ ¬Q(y, f(y))
+
+b) x proti g(y)        → x/g(y)
+   f(x) = f(g(y)) proti y
+   y proti f(g(y))     → y je uvnitř f(g(y)), NEJDE</pre></details>
+
+<p class="zad"><span class="t">8. Rezoluce v PL1 (cv8, cv9)</span>Ověřte rezolucí logickou platnost formule <span class="f">∀x(P(x) ⊃ Q(x)) ⊃ (∃x P(x) ⊃ ∃x Q(x))</span>.</p>
+<details class="recall"><summary>Řešení</summary>
+<p>Ověřuji platnost formule, ne úsudek, takže neguji <b>celou</b> formuli:</p>
+<pre class="res">¬F = ∀x(P(x) ⊃ Q(x)) ∧ ∃x P(x) ∧ ¬∃x Q(x)
+
+1. ¬P(x) ∨ Q(x)
+2. P(a)            ∃x P(x), x → a
+3. ¬Q(y)           ¬∃x Q(x) = ∀y ¬Q(y)
+4. Q(a)            1 + 2, x/a
+5. #               3 + 4, y/a</pre>
+<p>Negace je sporná, formule je <b>logicky platná</b>.</p></details>
+
+<p class="side">Další: <a href="0011-priklady-s-resenim.html">Příklady s řešením</a> · <a href="0009-dalsi-testy.html">Cvičné testy</a> · <a href="../reference/teorie-pojmy.html">Teorie a pojmy</a></p>
+</main>
+<script src="../assets/venn.js?v=5"></script>
+<script>
+Venn.draw("va6",{labels:["P","K","S"],shade:["A","AC"],x:["ABC"],hi:["BC","ABC"],caption:"Šedě P mimo K. × v P ∩ K ∩ S. Závěr S ∩ K (tečky) má × → <b>platný</b>."});
+Venn.draw("vb6",{labels:["Pt","Sa","L"],shade:["AB","ABC"],x:["BC"],hi:["A","AB"],caption:"Šedě Pt ∩ Sa. × v Sa ∩ L mimo Pt. Závěr Pt mimo L (tečky): žádný × → <b>neplatný</b>."});
+</script>
+</body>
+</html>
