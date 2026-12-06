@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Příprava na zápočtovou písemku</title>
-<link rel="stylesheet" href="../assets/course.css?v=5">
+<link rel="stylesheet" href="../assets/course.css?v=6">
 <style>
 pre.res{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.7;overflow-x:auto;margin:8px 0}
 .zad{font-size:1.08rem;margin:18px 0 4px}
@@ -69,7 +69,8 @@ table.tt tr.y td{background:var(--ok-soft)}
 <pre class="res">(p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ r) ∧ (¬p ∨ q ∨ ¬r) ∧ (¬p ∨ ¬q ∨ r)</pre>
 <p>Ve sloupci F jsou jedničky i nuly, formule je <b>splnitelná</b>, není tautologie ani kontradikce.</p></details>
 
-<p class="zad"><span class="t">3. Rezoluce ve výrokové logice (cv4)</span>Ověřte rezolucí: Jestliže prší, je silnice mokrá. Jestliže je silnice mokrá, jezdím pomalu. Nejezdím pomalu. ⟶ Neprší.</p>
+<p class="zad"><span class="t">3. Rezoluce ve výrokové logice (cv4)</span>Ověřte rezolucí:</p>
+<div class="us">Jestliže prší, je silnice mokrá.<br>Jestliže je silnice mokrá, jezdím pomalu.<br>Nejezdím pomalu.<hr>Neprší.</div>
 <details class="recall"><summary>Řešení</summary>
 <pre class="res">p = prší, m = silnice je mokrá, j = jezdím pomalu
 P1: p ⊃ m      P2: m ⊃ j      P3: ¬j      Z: ¬p      ¬Z: p
@@ -108,7 +109,8 @@ c) ∀x(S(x) ⊃ ∃y(U(y) ∧ R(x, y)))
    ¬: ∃x(S(x) ∧ ∀y(U(y) ⊃ ¬R(x, y)))   Některý student nemá rád žádného učitele.</pre>
 <p>Negace jde dovnitř: ∀ se otočí na ∃, ∃ na ∀, ¬(A ⊃ B) = A ∧ ¬B, ¬(A ∧ B) se přepíše na A ⊃ ¬B.</p></details>
 
-<p class="zad"><span class="t">6. Vennovy diagramy (cv7)</span>Všichni programátoři (P) pijí kávu (K). Někteří studenti (S) jsou programátoři. ⟶ Někteří studenti pijí kávu.</p>
+<p class="zad"><span class="t">6. Vennovy diagramy (cv7)</span>Rozhodněte, zda je úsudek platný:</p>
+<div class="us">Všichni programátoři (P) pijí kávu (K).<br>Někteří studenti (S) jsou programátoři.<hr>Někteří studenti pijí kávu.</div>
 <details class="recall"><summary>Řešení</summary>
 <div class="vg"><div id="va6"></div></div>
 <pre class="res">P1: ∀x(P(x) ⊃ K(x))   šedě P mimo K
@@ -129,7 +131,8 @@ b) x proti f(z)        → x/f(z)
    σ = {x/f(a), y/f(a), z/a}
    oba:  P(f(a), g(f(a)), a)</pre></details>
 
-<p class="zad"><span class="t">8. Rezoluce v PL1 (cv9)</span>Ověřte rezolucí: Každý, kdo se učí (U), projde (P). Někteří studenti (S) se učí. ⟶ Někteří studenti projdou.</p>
+<p class="zad"><span class="t">8. Rezoluce v PL1 (cv9)</span>Ověřte rezolucí:</p>
+<div class="us">Každý, kdo se učí (U), projde (P).<br>Někteří studenti (S) se učí.<hr>Někteří studenti projdou.</div>
 <details class="recall"><summary>Řešení</summary>
 <pre class="res">P1: ∀x(U(x) ⊃ P(x))
 P2: ∃x(S(x) ∧ U(x))
@@ -146,7 +149,8 @@ Z:  ∃x(S(x) ∧ P(x))      ¬Z: ∀x(¬S(x) ∨ ¬P(x))
 
 <h2 id="varianta-b">Varianta B</h2>
 
-<p class="zad"><span class="t">1. Sémantický spor (cv2)</span>Ověřte sémantickým sporem: Jestliže prší, beru si deštník. Beru si deštník. ⟶ Prší.</p>
+<p class="zad"><span class="t">1. Sémantický spor (cv2)</span>Ověřte sémantickým sporem:</p>
+<div class="us">Jestliže prší, beru si deštník.<br>Beru si deštník.<hr>Prší.</div>
 <details class="recall"><summary>Řešení</summary>
 <pre class="res">p = prší, d = beru si deštník
 P1: p ⊃ d      P2: d      Z: p
@@ -172,7 +176,8 @@ Předpokládám, že úsudek neplatí: předpoklady 1, závěr 0.
 UKNF: (p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ r) ∧ (¬p ∨ ¬q ∨ r)</pre>
 <p>UKNF má méně závorek, protože nul je méně. Formule je splnitelná.</p></details>
 
-<p class="zad"><span class="t">3. Rezoluce ve výrokové logice (cv4)</span>Ověřte rezolucí: Studuji nebo pracuji. Jestliže pracuji, mám peníze. Nemám peníze. ⟶ Studuji.</p>
+<p class="zad"><span class="t">3. Rezoluce ve výrokové logice (cv4)</span>Ověřte rezolucí:</p>
+<div class="us">Studuji nebo pracuji.<br>Jestliže pracuji, mám peníze.<br>Nemám peníze.<hr>Studuji.</div>
 <details class="recall"><summary>Řešení</summary>
 <pre class="res">s = studuji, w = pracuji, m = mám peníze
 1. s ∨ w       P1
@@ -210,7 +215,8 @@ c) ∀x(L(x) ⊃ S(x))             kdo má slevu, je student
    ¬: ∃x(L(x) ∧ ¬S(x))         Někdo má slevu a není student.</pre>
 <p>U „jen A jsou B“ je šipka obráceně: B ⊃ A.</p></details>
 
-<p class="zad"><span class="t">6. Vennovy diagramy (cv7)</span>Žádný pták (Pt) není savec (Sa). Někteří savci létají (L). ⟶ Někteří ptáci nelétají.</p>
+<p class="zad"><span class="t">6. Vennovy diagramy (cv7)</span>Rozhodněte, zda je úsudek platný:</p>
+<div class="us">Žádný pták (Pt) není savec (Sa).<br>Někteří savci létají (L).<hr>Někteří ptáci nelétají.</div>
 <details class="recall"><summary>Řešení</summary>
 <div class="vg"><div id="vb6"></div></div>
 <pre class="res">P1: ∀x(Pt(x) ⊃ ¬Sa(x))   šedě Pt ∩ Sa

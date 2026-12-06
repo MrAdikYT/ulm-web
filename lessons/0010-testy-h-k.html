@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cvičné testy H–K</title>
-<link rel="stylesheet" href="../assets/course.css?v=5">
+<link rel="stylesheet" href="../assets/course.css?v=6">
 </head>
 <body>
 <nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/ulm-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
@@ -44,7 +44,7 @@
 <script>
 const f=s=>`<span class='f'>${s}</span>`;
 TfTest.mount("tH",[
- {q:"Úsudek: <i>Kdo je chytrý (Ch), ten studuje (S). Kdo studuje, ten projde (P). Karel (k) je chytrý.</i> ⟶ <i>Karel projde.</i>",
+ {q:"Úsudek: <div class='usudek'>Kdo je chytrý (Ch), ten studuje (S).<br>Kdo studuje, ten projde (P).<br>Karel (k) je chytrý.<hr>Karel projde.</div>",
   items:[
    {t:"Klauzule negovaného závěru je "+f("¬P(k)")+".", ok:true, why:"Závěr P(k) je bez kvantifikátoru, negace je prostě ¬P(k)."},
    {t:"Rezolventa klauzulí "+f("¬Ch(x) ∨ S(x)")+" a "+f("Ch(k)")+" je "+f("S(k)")+".", ok:true, why:"x/k, škrtneš Ch, zbyde S(k)."},
@@ -92,21 +92,21 @@ TfTest.mount("tI",[
 ]);
 
 TfTest.mount("tJ",[
- {q:"<i>Všichni lékaři (L) jsou vzdělaní (V). Někteří lékaři jsou sportovci (S).</i> ⟶ <i>Někteří sportovci jsou vzdělaní.</i>",
+ {q:"<div class='usudek'>Všichni lékaři (L) jsou vzdělaní (V).<br>Někteří lékaři jsou sportovci (S).<hr>Někteří sportovci jsou vzdělaní.</div>",
   items:[
    {t:"Šedě se vyplní celá část L, která leží mimo V.", ok:true, why:"„Každý L je V“ → L mimo V je prázdné."},
    {t:"× z 2. předpokladu leží na čáře kruhu V.", ok:false, why:"L∩S mimo V je šedé → × jde jednoznačně do L∩S∩V."},
    {t:"Úsudek je platný.", ok:true, why:"× je v L∩S∩V, tedy i v S∩V."},
    {t:"Kdyby 2. předpoklad zněl „Někteří sportovci nejsou lékaři“, úsudek by byl platný.", ok:false, why:"× do S mimo L. Ta část je rozdělená kruhem V, obě půlky volné → × na čáru → neplatný."}
   ]},
- {q:"<i>Žádný politik (P) není poctivý (Po). Někteří poctiví jsou bohatí (B).</i> ⟶ <i>Někteří bohatí nejsou politici.</i>",
+ {q:"<div class='usudek'>Žádný politik (P) není poctivý (Po).<br>Někteří poctiví jsou bohatí (B).<hr>Někteří bohatí nejsou politici.</div>",
   items:[
    {t:"Průnik P a Po je celý šedý.", ok:true, why:"„Žádný P není Po“."},
    {t:"× leží v průniku Po a B mimo P.", ok:true, why:"Část Po∩B uvnitř P je šedá, takže × jde do volné."},
    {t:"Úsudek je platný.", ok:true, why:"× je v B a mimo P."},
    {t:"Ze stejných předpokladů plyne i „Někteří politici jsou bohatí“.", ok:false, why:"V P∩B žádný × není. Nevyplývá."}
   ]},
- {q:"<i>Všechny kočky (K) jsou savci (S). Někteří savci jsou černí (Č).</i> ⟶ <i>Některé kočky jsou černé.</i>",
+ {q:"<div class='usudek'>Všechny kočky (K) jsou savci (S).<br>Někteří savci jsou černí (Č).<hr>Některé kočky jsou černé.</div>",
   items:[
    {t:"× z 2. předpokladu musí ležet uvnitř K.", ok:false, why:"S∩Č: část v K i část mimo K jsou volné → nevíme."},
    {t:"× leží na čáře kruhu K.", ok:true, why:"Obě části S∩Č volné → na čáru K."},

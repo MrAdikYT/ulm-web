@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Příklady s řešením</title>
-<link rel="stylesheet" href="../assets/course.css?v=5">
+<link rel="stylesheet" href="../assets/course.css?v=6">
 <style>
 pre.res{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.7;overflow-x:auto;margin:8px 0}
 .zad{font-size:1.12rem;margin:6px 0 4px}
@@ -67,7 +67,8 @@ b proti y = f(a) → konstanta proti funkci → NEJDE</pre></details>
 
 <h2>Rezoluce sporem</h2>
 
-<p class="zad"><b>6.</b> <i>Každý muž (M) je smrtelný (Sm). Sokrates (s) je muž.</i> ⟶ <i>Někdo je smrtelný.</i></p>
+<p class="zad"><b>6.</b></p>
+<div class="us">Každý muž (M) je smrtelný (Sm).<br>Sokrates (s) je muž.<hr>Někdo je smrtelný.</div>
 <details class="recall"><summary>Řešení</summary>
 <pre class="res">¬Z: ¬∃x Sm(x) = ∀x ¬Sm(x)
 1. ¬M(x) ∨ Sm(x)
@@ -77,7 +78,8 @@ b proti y = f(a) → konstanta proti funkci → NEJDE</pre></details>
 5. #         3 + 4, y/s       → platný</pre>
 <p>Tady existence vyplývá, protože Sokrates je konkrétní muž (konstanta s v předpokladu).</p></details>
 
-<p class="zad"><b>7.</b> <i>Každý student (S) čte (Č) nějakou knihu (K). Petr (p) je student.</i> ⟶ <i>Existuje kniha.</i></p>
+<p class="zad"><b>7.</b></p>
+<div class="us">Každý student (S) čte (Č) nějakou knihu (K).<br>Petr (p) je student.<hr>Existuje kniha.</div>
 <details class="recall"><summary>Řešení</summary>
 <pre class="res">P1: ∀x(S(x) ⊃ ∃y(K(y) ∧ Č(x, y)))
 ¬Z: ¬∃y K(y) = ∀y ¬K(y)
@@ -96,7 +98,10 @@ b proti y = f(a) → konstanta proti funkci → NEJDE</pre></details>
 2. ¬R(a, p)
 3. #         1 + 2, x/p       → formule je logicky platná</pre></details>
 
-<p class="zad"><b>9.</b> <i>Všichni ptáci (P) létají (L). Tučňák (t) nelétá.</i> ⟶ <i>Tučňák není pták.</i> A potom: ⟶ <i>Někdo je pták.</i></p>
+<p class="zad"><b>9.</b> </p>
+<div class="us">Všichni ptáci (P) létají (L).<br>Tučňák (t) nelétá.<hr>Tučňák není pták.</div>
+<p>A potom se stejnými předpoklady:</p>
+<div class="us">Všichni ptáci (P) létají (L).<br>Tučňák (t) nelétá.<hr>Někdo je pták.</div>
 <details class="recall"><summary>Řešení</summary>
 <pre class="res">Závěr „Tučňák není pták“:     ¬Z: P(t)
 1. ¬P(x) ∨ L(x)
@@ -114,11 +119,13 @@ Závěr „Někdo je pták“:        ¬Z: ∀y ¬P(y)
 
 <h2>Vennovy diagramy</h2>
 
-<p class="zad"><b>10.</b> <i>Žádný had (H) nemá nohy (N). Někteří plazi (Pl) jsou hadi.</i> ⟶ <i>Někteří plazi nemají nohy.</i></p>
+<p class="zad"><b>10.</b></p>
+<div class="us">Žádný had (H) nemá nohy (N).<br>Někteří plazi (Pl) jsou hadi.<hr>Někteří plazi nemají nohy.</div>
 <details class="recall"><summary>Řešení</summary>
 <div class="vg"><div id="v10"></div></div></details>
 
-<p class="zad"><b>11.</b> <i>Všichni hráči (H) jsou sportovci (S). Žádný šachista (Š) není hráč.</i> ⟶ <i>Žádný šachista není sportovec.</i></p>
+<p class="zad"><b>11.</b></p>
+<div class="us">Všichni hráči (H) jsou sportovci (S).<br>Žádný šachista (Š) není hráč.<hr>Žádný šachista není sportovec.</div>
 <details class="recall"><summary>Řešení</summary>
 <div class="vg"><div id="v11"></div></div>
 <p>Š∩S mimo H (modré tečky vpravo dole) není šedé → může tam někdo být → <b>neplatný</b>.</p></details>

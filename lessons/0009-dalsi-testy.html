@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Další cvičné testy</title>
-<link rel="stylesheet" href="../assets/course.css?v=5">
+<link rel="stylesheet" href="../assets/course.css?v=6">
 </head>
 <body>
 <nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/ulm-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
@@ -117,7 +117,7 @@ TfTest.mount("tE",[
   ]}
 ]);
 TfTest.mount("tF",[
- {q:"Úsudek: <i>Každý, kdo studuje (S), projde (Pr). Petr (p) neprošel.</i> ⟶ <i>Petr nestuduje.</i>",
+ {q:"Úsudek: <div class='usudek'>Každý, kdo studuje (S), projde (Pr).<br>Petr (p) neprošel.<hr>Petr nestuduje.</div>",
   items:[
    {t:"Úsudek je platný.", ok:true, why:"1. ¬S(x) ∨ Pr(x), 2. ¬Pr(p), 3. S(p). 1 + 3, x/p: Pr(p). S 2: #."},
    {t:"Klauzule negovaného závěru je "+f("S(p)")+".", ok:true, why:"Závěr ¬S(p), negace ¬¬S(p) = S(p)."},
@@ -131,7 +131,7 @@ TfTest.mount("tF",[
    {t:"„Někteří ptáci létají“ = "+f("∃x(Pt(x) ⊃ L(x))")+".", ok:false, why:"∃ jde s ∧. S ⊃ by to splnil i stůl."},
    {t:"„Každý pes je savec“ = "+f("∀x(P(x) ∧ S(x))")+".", ok:false, why:"∀ jde s ⊃. S ∧ by to znamenalo, že všechno je pes."}
   ]},
- {q:"Vennův diagram: <i>Všichni psi jsou savci. Žádný savec není ryba.</i> ⟶ <i>Žádný pes není ryba.</i>",
+ {q:"Vennův diagram: <div class='usudek'>Všichni psi jsou savci.<br>Žádný savec není ryba.<hr>Žádný pes není ryba.</div>",
   items:[
    {t:"Úsudek je platný.", ok:true, why:"Pes ∩ ryba je celé šedé: část mimo savce z 1. věty, část v savcích z 2. věty."},
    {t:"V diagramu je aspoň jeden ×.", ok:false, why:"Obě věty jsou „všichni / žádný“, jen šedá."},
@@ -154,7 +154,7 @@ TfTest.mount("tG",[
    {t:"Vzniknou klauzule "+f("S(a)")+" a "+f("¬Ch(a)")+".", ok:true, why:"Skolem x := a, ∧ rozdělí na dvě klauzule."},
    {t:"Vznikne klauzule "+f("¬S(x) ∨ Ch(x)")+".", ok:false, why:"To je klauzule nenegované věty."}
   ]},
- {q:"Úsudek: <i>Všichni studenti jsou chytří.</i> ⟶ <i>Někteří studenti jsou chytří.</i>",
+ {q:"Úsudek: <div class='usudek'>Všichni studenti jsou chytří.<hr>Někteří studenti jsou chytří.</div>",
   items:[
    {t:"Klauzule předpokladu je "+f("¬S(x) ∨ Ch(x)")+".", ok:true, why:"∀x(S ⊃ Ch), krok 4."},
    {t:"Úsudek je platný.", ok:false, why:"Věta s ∀ netvrdí, že nějaký student existuje (cv8 4b, stoly)."},

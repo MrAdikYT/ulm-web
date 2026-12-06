@@ -94,3 +94,5 @@ table.vzz td:nth-child(2){font-weight:600;white-space:nowrap}
 table.vzz td:nth-child(3){font-size:.88rem;color:var(--muted)}
 table.vzz tr.sum td{background:var(--card)}
 table.vzz tr.sum td:nth-child(2){color:var(--accent)}
+.us{font-style:italic;line-height:1.6;margin:8px 0}
+.us hr{border:0;border-top:1px solid var(--ink);width:min(320px,80%);margin:3px 0}

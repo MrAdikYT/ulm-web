@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Úsudky: kdy je úsudek platný</title>
-<link rel="stylesheet" href="../assets/course.css?v=5">
+<link rel="stylesheet" href="../assets/course.css?v=6">
 <style>
 pre.res{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.7;overflow-x:auto;margin:8px 0}
 .zad{font-size:1.08rem;margin:18px 0 4px}
@@ -50,12 +50,14 @@ Zapisuje se <span class="f">P1, …, Pn ⊨ Z</span> a čte se „Z logicky vypl
 <p>Platný úsudek může mít nepravdivý závěr. Pak je ale nepravdivý aspoň jeden předpoklad:</p>
 <div class="us">Všechna prvočísla jsou lichá.<br>2 není liché číslo.<hr>2 není prvočíslo.</div>
 <p>Úsudek je platný (má správnou formu), závěr je nepravda. Chyba je v prvním předpokladu.</p>
-<p>A naopak: neplatný úsudek může mít pravdivý závěr. „Žádné prvočíslo není dělitelné šesti. Osm není prvočíslo. ⟶ Osm není dělitelné šesti.“ Závěr je pravda, ale z předpokladů neplyne.</p>
+<p>A naopak: neplatný úsudek může mít pravdivý závěr.</p>
+<div class="us">Žádné prvočíslo není dělitelné šesti.<br>Osm není prvočíslo.<hr>Osm není dělitelné šesti.</div>
+<p>Závěr je pravda, ale z předpokladů neplyne.</p>
 
 <h2>4. Tři pasti z cvičení</h2>
-<div class="box trap"><b>„nebo“ není vylučovací.</b> „Nesvítí slunce nebo nosím brýle. Nesvítí slunce. ⟶ Nenosím brýle.“ je <b>neplatný</b>. Platit můžou obě části naráz: je zataženo a brýle stejně nosím.</div>
-<div class="box trap"><b>„Buď…, anebo“ vylučovací je.</b> Platí právě jedna možnost (XOR). Proto „Buď budu hrát fotbal, nebo na klavír. Nebudu hrát na klavír. ⟶ Budu hrát fotbal.“ je platný.</div>
-<div class="box trap"><b>Ze sporných předpokladů plyne cokoliv.</b> „Sleduji fotbal a piji pivo. Nepiji pivo. ⟶ Venku prší.“ je <b>platný</b>. Předpoklady nemůžou platit naráz, takže situace „předpoklady 1, závěr 0“ nenastane nikdy.</div>
+<div class="box trap"><b>„nebo“ není vylučovací.</b><div class="us">Nesvítí slunce nebo nosím brýle.<br>Nesvítí slunce.<hr>Nenosím brýle.</div>Tento úsudek je <b>neplatný</b>. Platit můžou obě části naráz: je zataženo a brýle stejně nosím.</div>
+<div class="box trap"><b>„Buď…, anebo“ vylučovací je.</b> Platí právě jedna možnost (XOR). Proto je tento úsudek platný:<div class="us">Buď budu hrát fotbal, nebo na klavír.<br>Nebudu hrát na klavír.<hr>Budu hrát fotbal.</div></div>
+<div class="box trap"><b>Ze sporných předpokladů plyne cokoliv.</b><div class="us">Sleduji fotbal a piji pivo.<br>Nepiji pivo.<hr>Venku prší.</div>Tento úsudek je <b>platný</b>. Předpoklady nemůžou platit naráz, takže situace „předpoklady 1, závěr 0“ nenastane nikdy.</div>
 
 <h2>5. Jaké úsudky v předmětu řešíme</h2>
 <p>Jen <b>deduktivní</b>: závěr plyne <b>nutně</b>. Indukce („doposud bylo v úterý logika, tak bude i dnes“) a abdukce (hledání příčiny) nutně platné nejsou, ty v ULM nepočítáme.</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cvičný test 3</title>
-<link rel="stylesheet" href="../assets/course.css?v=5">
+<link rel="stylesheet" href="../assets/course.css?v=6">
 </head>
 <body>
 <nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/ulm-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
@@ -56,7 +56,7 @@ TfTest.mount("tA",[
    {t:"Po unifikaci jsou oba literály <span class='f'>P(g(a), f(b), a)</span>.", ok:true, why:"x/g(z) a pak z/a, takže x je ve výsledku g(a)."},
    {t:"Substituce obsahuje <span class='f'>y/f(b)</span>.", ok:false, why:"f(y) proti f(b): stejné f, jde se dovnitř → y/b, ne y/f(b)."}
   ]},
- {q:"Úsudek: <i>Každý student se učí. Někdo se neučí.</i> ⟶ <i>Někdo není student.</i> &nbsp;(S = student, U = učí se)",
+ {q:"Úsudek: <div class='usudek'>Každý student se učí.<br>Někdo se neučí.<hr>Někdo není student.</div> &nbsp;(S = student, U = učí se)",
   items:[
    {t:"Úsudek je platný (rezolucí vyjde #).", ok:true, why:"1. ¬S(x) ∨ U(x), 2. ¬U(a), 3. S(y). 1 + 2, x/a: ¬S(a). S 3, y/a: #."},
    {t:"Z předpokladu „Někdo se neučí“ vznikne klauzule <span class='f'>¬U(x)</span>.", ok:false, why:"∃x ¬U(x) → Skolemova konstanta: ¬U(a), ne x."},
@@ -80,7 +80,7 @@ TfTest.mount("tB",[
    {t:"<span class='f'>Q(x)</span> a <span class='f'>Q(f(x))</span> lze unifikovat.", ok:false, why:"x proti f(x), kde f(x) obsahuje samo x. Zakázané."},
    {t:"<span class='f'>P(f(x))</span> a <span class='f'>P(g(a))</span>: substituce x/a.", ok:false, why:"f proti g, různé funkční symboly. Nejde vůbec."}
   ]},
- {q:"Úsudek: <i>Všichni psi štěkají.</i> ⟶ <i>Nějaký pes štěká.</i> &nbsp;(Ps = pes, Š = štěká)",
+ {q:"Úsudek: <div class='usudek'>Všichni psi štěkají.<hr>Nějaký pes štěká.</div> &nbsp;(Ps = pes, Š = štěká)",
   items:[
    {t:"Úsudek je platný.", ok:false, why:"Věta s ∀ netvrdí, že nějaký pes existuje. Stejná past jako cv8 4b (stoly)."},
    {t:"Klauzule negovaného závěru je <span class='f'>¬Ps(y) ∨ ¬Š(y)</span>.", ok:true, why:"¬∃y(Ps(y) ∧ Š(y)) → ∀y(¬Ps(y) ∨ ¬Š(y))."},
