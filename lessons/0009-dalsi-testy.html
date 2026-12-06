@@ -117,9 +117,9 @@ TfTest.mount("tE",[
   ]}
 ]);
 TfTest.mount("tF",[
- {q:"Úsudek: <div class='usudek'>Každý, kdo studuje (S), projde (Pr).<br>Petr (p) neprošel.<hr>Petr nestuduje.</div>",
+ {q:"Úsudek: <div class='usudek'>Každý, kdo studuje (S), projde (P).<br>Petr (p) neprošel.<hr>Petr nestuduje.</div>",
   items:[
-   {t:"Úsudek je platný.", ok:true, why:"1. ¬S(x) ∨ Pr(x), 2. ¬Pr(p), 3. S(p). 1 + 3, x/p: Pr(p). S 2: #."},
+   {t:"Úsudek je platný.", ok:true, why:"1. ¬S(x) ∨ P(x), 2. ¬P(p), 3. S(p). 1 + 3, x/p: P(p). S 2: #."},
    {t:"Klauzule negovaného závěru je "+f("S(p)")+".", ok:true, why:"Závěr ¬S(p), negace ¬¬S(p) = S(p)."},
    {t:"Klauzule negovaného závěru je "+f("¬S(p)")+".", ok:false, why:"To je závěr sám, ne jeho negace."},
    {t:"Petr je proměnná, za kterou se dosazuje.", ok:false, why:"Jméno = konstanta p. Dosazuje se za x."}
@@ -127,8 +127,8 @@ TfTest.mount("tF",[
  {q:"Formalizace:",
   items:[
    {t:"„Pouze členové (Č) mají přístup (P)“ = "+f("∀x(P(x) ⊃ Č(x))")+".", ok:true, why:"Pouze = obráceně: kdo má přístup, je člen."},
-   {t:"„Žádný pták není savec“ = "+f("∀x(Pt(x) ⊃ ¬S(x))")+".", ok:true, why:"Každý pták není savec."},
-   {t:"„Někteří ptáci létají“ = "+f("∃x(Pt(x) ⊃ L(x))")+".", ok:false, why:"∃ jde s ∧. S ⊃ by to splnil i stůl."},
+   {t:"„Žádný pták není savec“ = "+f("∀x(P(x) ⊃ ¬S(x))")+".", ok:true, why:"Každý pták není savec."},
+   {t:"„Někteří ptáci létají“ = "+f("∃x(P(x) ⊃ L(x))")+".", ok:false, why:"∃ jde s ∧. S ⊃ by to splnil i stůl."},
    {t:"„Každý pes je savec“ = "+f("∀x(P(x) ∧ S(x))")+".", ok:false, why:"∀ jde s ⊃. S ∧ by to znamenalo, že všechno je pes."}
   ]},
  {q:"Vennův diagram: <div class='usudek'>Všichni psi jsou savci.<br>Žádný savec není ryba.<hr>Žádný pes není ryba.</div>",
@@ -147,18 +147,18 @@ TfTest.mount("tG",[
    {t:f("¬(A ⊃ B)")+" je ekvivalentní "+f("¬A ∧ B")+".", ok:false, why:"¬(A ⊃ B) = A ∧ ¬B."},
    {t:f("¬∃x(P(x) ∧ Q(x))")+" je ekvivalentní "+f("∀x(¬P(x) ∨ ¬Q(x))")+".", ok:true, why:"¬∃ → ∀, De Morgan ∧ → ∨."}
   ]},
- {q:"Závěr „Všichni studenti (S) jsou chytří (Ch)“ zneguješ a převedeš na klauzule:",
+ {q:"Závěr „Všichni studenti (S) jsou chytří (C)“ zneguješ a převedeš na klauzule:",
   items:[
-   {t:"Vznikne jedna klauzule "+f("S(a) ∨ ¬Ch(a)")+".", ok:false, why:"Je tam ∧, takže dvě klauzule: S(a) a ¬Ch(a)."},
-   {t:"Po negaci je tam ∃, takže vznikne konstanta.", ok:true, why:"¬∀x(S ⊃ Ch) → ∃x(S ∧ ¬Ch)."},
-   {t:"Vzniknou klauzule "+f("S(a)")+" a "+f("¬Ch(a)")+".", ok:true, why:"Skolem x := a, ∧ rozdělí na dvě klauzule."},
-   {t:"Vznikne klauzule "+f("¬S(x) ∨ Ch(x)")+".", ok:false, why:"To je klauzule nenegované věty."}
+   {t:"Vznikne jedna klauzule "+f("S(a) ∨ ¬C(a)")+".", ok:false, why:"Je tam ∧, takže dvě klauzule: S(a) a ¬C(a)."},
+   {t:"Po negaci je tam ∃, takže vznikne konstanta.", ok:true, why:"¬∀x(S ⊃ C) → ∃x(S ∧ ¬C)."},
+   {t:"Vzniknou klauzule "+f("S(a)")+" a "+f("¬C(a)")+".", ok:true, why:"Skolem x := a, ∧ rozdělí na dvě klauzule."},
+   {t:"Vznikne klauzule "+f("¬S(x) ∨ C(x)")+".", ok:false, why:"To je klauzule nenegované věty."}
   ]},
  {q:"Úsudek: <div class='usudek'>Všichni studenti jsou chytří.<hr>Někteří studenti jsou chytří.</div>",
   items:[
-   {t:"Klauzule předpokladu je "+f("¬S(x) ∨ Ch(x)")+".", ok:true, why:"∀x(S ⊃ Ch), krok 4."},
+   {t:"Klauzule předpokladu je "+f("¬S(x) ∨ C(x)")+".", ok:true, why:"∀x(S ⊃ C), krok 4."},
    {t:"Úsudek je platný.", ok:false, why:"Věta s ∀ netvrdí, že nějaký student existuje (cv8 4b, stoly)."},
-   {t:"Klauzule negovaného závěru je "+f("¬S(y) ∨ ¬Ch(y)")+".", ok:true, why:"¬∃(S ∧ Ch) → ∀(¬S ∨ ¬Ch)."},
+   {t:"Klauzule negovaného závěru je "+f("¬S(y) ∨ ¬C(y)")+".", ok:true, why:"¬∃(S ∧ C) → ∀(¬S ∨ ¬C)."},
    {t:"Rezolucí se odvodí #.", ok:false, why:"Vyjde jen ¬S(x) a dál nic, kladné S(…) chybí."}
   ]}
 ]);

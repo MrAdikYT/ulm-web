@@ -216,12 +216,12 @@ c) ∀x(L(x) ⊃ S(x))             kdo má slevu, je student
 <p>U „jen A jsou B“ je šipka obráceně: B ⊃ A.</p></details>
 
 <p class="zad"><span class="t">6. Vennovy diagramy (cv7)</span>Rozhodněte, zda je úsudek platný:</p>
-<div class="us">Žádný pták (Pt) není savec (Sa).<br>Někteří savci létají (L).<hr>Někteří ptáci nelétají.</div>
+<div class="us">Žádný pták (P) není savec (S).<br>Někteří savci létají (L).<hr>Někteří ptáci nelétají.</div>
 <details class="recall"><summary>Řešení</summary>
 <div class="vg"><div id="vb6"></div></div>
-<pre class="res">P1: ∀x(Pt(x) ⊃ ¬Sa(x))   šedě Pt ∩ Sa
-P2: ∃x(Sa(x) ∧ L(x))     × do Sa ∩ L; část v Pt je šedá, × jde mimo Pt
-Z:  ∃x(Pt(x) ∧ ¬L(x))    v Pt mimo L žádný × není</pre>
+<pre class="res">P1: ∀x(P(x) ⊃ ¬S(x))   šedě P ∩ S
+P2: ∃x(S(x) ∧ L(x))     × do S ∩ L; část v P je šedá, × jde mimo P
+Z:  ∃x(P(x) ∧ ¬L(x))    v P mimo L žádný × není</pre>
 <p>Úsudek je <b>neplatný</b>.</p></details>
 
 <p class="zad"><span class="t">7. Skolemizace a unifikace (cv8)</span>a) Převeďte na klauzule: <span class="f">∃x∀y(P(x, y) ∨ ∃z ¬Q(y, z))</span><br>b) Unifikujte <span class="f">Q(x, f(x))</span> a <span class="f">Q(g(y), y)</span>.</p>
@@ -257,7 +257,7 @@ Strom.draw("sb1",[['⊃',1,['p',0],['d',1]],['d',1],['p',0]],{usudek:true,captio
 <script src="../assets/venn.js?v=5"></script>
 <script>
 Venn.draw("va6",{labels:["P","K","S"],shade:["A","AC"],x:["ABC"],hi:["BC","ABC"],caption:"Šedě P mimo K. × v P ∩ K ∩ S. Závěr S ∩ K (tečky) má × → <b>platný</b>."});
-Venn.draw("vb6",{labels:["Pt","Sa","L"],shade:["AB","ABC"],x:["BC"],hi:["A","AB"],caption:"Šedě Pt ∩ Sa. × v Sa ∩ L mimo Pt. Závěr Pt mimo L (tečky): žádný × → <b>neplatný</b>."});
+Venn.draw("vb6",{labels:["P","S","L"],shade:["AB","ABC"],x:["BC"],hi:["A","AB"],caption:"Šedě P ∩ S. × v S ∩ L mimo P. Závěr P mimo L (tečky): žádný × → <b>neplatný</b>."});
 </script>
 </body>
 </html>

@@ -46,7 +46,7 @@ td .f{font-size:1.06em}
 
 <h2>C. Platný a neplatný vedle sebe</h2>
 <p><b>Platný:</b></p>
-<div class="us">Žádný had (H) nemá nohy (N).<br>Někteří plazi (Pl) jsou hadi.<hr>Někteří plazi nemají nohy.</div>
+<div class="us">Žádný had (H) nemá nohy (N).<br>Někteří plazi (P) jsou hadi.<hr>Někteří plazi nemají nohy.</div>
 <div class="vg"><div id="v1"></div><div id="v2"></div></div>
 <p><b>Neplatný:</b></p>
 <div class="us">Všechny kočky (K) jsou savci (S).<br>Někteří savci jsou černí (Č).<hr>Některé kočky jsou černé.</div>
@@ -61,9 +61,9 @@ td .f{font-size:1.06em}
 </main>
 <script src="../assets/venn.js?v=5"></script>
 <script>
-const L1=["H","N","Pl"];
-Venn.draw("v1",{labels:L1,shade:["AB","ABC"],x:["AC"],caption:"Šedě H∩N. × do H∩Pl, jeho část v N je šedá → × do volné části."});
-Venn.draw("v2",{labels:L1,shade:["AB","ABC"],x:["AC"],hi:["C","AC"],caption:"Závěr: Pl mimo N (modré tečky). × tam je → <b>platný</b>."});
+const L1=["H","N","P"];
+Venn.draw("v1",{labels:L1,shade:["AB","ABC"],x:["AC"],caption:"Šedě H∩N. × do H∩P, jeho část v N je šedá → × do volné části."});
+Venn.draw("v2",{labels:L1,shade:["AB","ABC"],x:["AC"],hi:["C","AC"],caption:"Závěr: P mimo N (modré tečky). × tam je → <b>platný</b>."});
 const L2=["K","S","Č"];
 Venn.draw("v3",{labels:L2,shade:["A","AC"],line:[["BC","ABC"]],caption:"Šedě K mimo S. × do S∩Č: obě části (v K i mimo K) volné → na čáru."});
 Venn.draw("v4",{labels:L2,shade:["A","AC"],line:[["BC","ABC"]],hi:["AC","ABC"],caption:"Závěr: K∩Č. × je na čáře, nevíme, jestli uvnitř → <b>neplatný</b>."});

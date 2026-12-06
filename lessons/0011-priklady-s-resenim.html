@@ -68,13 +68,13 @@ b proti y = f(a) → konstanta proti funkci → NEJDE</pre></details>
 <h2>Rezoluce sporem</h2>
 
 <p class="zad"><b>6.</b></p>
-<div class="us">Každý muž (M) je smrtelný (Sm).<br>Sokrates (s) je muž.<hr>Někdo je smrtelný.</div>
+<div class="us">Každý muž (M) je smrtelný (S).<br>Sokrates (s) je muž.<hr>Někdo je smrtelný.</div>
 <details class="recall"><summary>Řešení</summary>
-<pre class="res">¬Z: ¬∃x Sm(x) = ∀x ¬Sm(x)
-1. ¬M(x) ∨ Sm(x)
+<pre class="res">¬Z: ¬∃x S(x) = ∀x ¬S(x)
+1. ¬M(x) ∨ S(x)
 2. M(s)
-3. ¬Sm(y)
-4. Sm(s)     1 + 2, x/s
+3. ¬S(y)
+4. S(s)     1 + 2, x/s
 5. #         3 + 4, y/s       → platný</pre>
 <p>Tady existence vyplývá, protože Sokrates je konkrétní muž (konstanta s v předpokladu).</p></details>
 
@@ -120,7 +120,7 @@ Závěr „Někdo je pták“:        ¬Z: ∀y ¬P(y)
 <h2>Vennovy diagramy</h2>
 
 <p class="zad"><b>10.</b></p>
-<div class="us">Žádný had (H) nemá nohy (N).<br>Někteří plazi (Pl) jsou hadi.<hr>Někteří plazi nemají nohy.</div>
+<div class="us">Žádný had (H) nemá nohy (N).<br>Někteří plazi (P) jsou hadi.<hr>Někteří plazi nemají nohy.</div>
 <details class="recall"><summary>Řešení</summary>
 <div class="vg"><div id="v10"></div></div></details>
 
@@ -142,7 +142,7 @@ d) ∃y∀x R(x, y)            pořadí kvantifikátorů mění význam!</pre></
 </main>
 <script src="../assets/venn.js?v=5"></script>
 <script>
-Venn.draw("v10",{labels:["H","N","Pl"],shade:["AB","ABC"],x:["AC"],hi:["C","AC"],caption:"Šedě H∩N. × do H∩Pl → jen volná část mimo N. Závěr Pl mimo N (tečky) má × → <b>platný</b>."});
+Venn.draw("v10",{labels:["H","N","P"],shade:["AB","ABC"],x:["AC"],hi:["C","AC"],caption:"Šedě H∩N. × do H∩P → jen volná část mimo N. Závěr P mimo N (tečky) má × → <b>platný</b>."});
 Venn.draw("v11",{labels:["H","S","Š"],shade:["A","AC","ABC"],hi:["BC","ABC"],caption:"Šedě H mimo S a H∩Š. Závěr: Š∩S má být celé šedé, ale část mimo H není."});
 </script>
 </body>

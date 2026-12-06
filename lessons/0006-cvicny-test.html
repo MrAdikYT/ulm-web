@@ -80,12 +80,12 @@ TfTest.mount("tB",[
    {t:"<span class='f'>Q(x)</span> a <span class='f'>Q(f(x))</span> lze unifikovat.", ok:false, why:"x proti f(x), kde f(x) obsahuje samo x. Zakázané."},
    {t:"<span class='f'>P(f(x))</span> a <span class='f'>P(g(a))</span>: substituce x/a.", ok:false, why:"f proti g, různé funkční symboly. Nejde vůbec."}
   ]},
- {q:"Úsudek: <div class='usudek'>Všichni psi štěkají.<hr>Nějaký pes štěká.</div> &nbsp;(Ps = pes, Š = štěká)",
+ {q:"Úsudek: <div class='usudek'>Všichni psi štěkají.<hr>Nějaký pes štěká.</div> &nbsp;(P = pes, Š = štěká)",
   items:[
    {t:"Úsudek je platný.", ok:false, why:"Věta s ∀ netvrdí, že nějaký pes existuje. Stejná past jako cv8 4b (stoly)."},
-   {t:"Klauzule negovaného závěru je <span class='f'>¬Ps(y) ∨ ¬Š(y)</span>.", ok:true, why:"¬∃y(Ps(y) ∧ Š(y)) → ∀y(¬Ps(y) ∨ ¬Š(y))."},
-   {t:"Rezolucí lze odvodit #.", ok:false, why:"1. ¬Ps(x) ∨ Š(x), 2. ¬Ps(y) ∨ ¬Š(y). Rezolventa ¬Ps(x) a dál nic, kladné Ps chybí."},
-   {t:"Rezolventa klauzulí 1 a 2 (y/x) je <span class='f'>¬Ps(x)</span>.", ok:true, why:"Škrtneš Š(x) a ¬Š(x), zbyde ¬Ps(x) ∨ ¬Ps(x) = ¬Ps(x)."}
+   {t:"Klauzule negovaného závěru je <span class='f'>¬P(y) ∨ ¬Š(y)</span>.", ok:true, why:"¬∃y(P(y) ∧ Š(y)) → ∀y(¬P(y) ∨ ¬Š(y))."},
+   {t:"Rezolucí lze odvodit #.", ok:false, why:"1. ¬P(x) ∨ Š(x), 2. ¬P(y) ∨ ¬Š(y). Rezolventa ¬P(x) a dál nic, kladné P chybí."},
+   {t:"Rezolventa klauzulí 1 a 2 (y/x) je <span class='f'>¬P(x)</span>.", ok:true, why:"Škrtneš Š(x) a ¬Š(x), zbyde ¬P(x) ∨ ¬P(x) = ¬P(x)."}
   ]}
 ]);
 </script>

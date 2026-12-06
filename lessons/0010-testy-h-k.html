@@ -44,10 +44,10 @@
 <script>
 const f=s=>`<span class='f'>${s}</span>`;
 TfTest.mount("tH",[
- {q:"Úsudek: <div class='usudek'>Kdo je chytrý (Ch), ten studuje (S).<br>Kdo studuje, ten projde (P).<br>Karel (k) je chytrý.<hr>Karel projde.</div>",
+ {q:"Úsudek: <div class='usudek'>Kdo je chytrý (C), ten studuje (S).<br>Kdo studuje, ten projde (P).<br>Karel (k) je chytrý.<hr>Karel projde.</div>",
   items:[
    {t:"Klauzule negovaného závěru je "+f("¬P(k)")+".", ok:true, why:"Závěr P(k) je bez kvantifikátoru, negace je prostě ¬P(k)."},
-   {t:"Rezolventa klauzulí "+f("¬Ch(x) ∨ S(x)")+" a "+f("Ch(k)")+" je "+f("S(k)")+".", ok:true, why:"x/k, škrtneš Ch, zbyde S(k)."},
+   {t:"Rezolventa klauzulí "+f("¬C(x) ∨ S(x)")+" a "+f("C(k)")+" je "+f("S(k)")+".", ok:true, why:"x/k, škrtneš C, zbyde S(k)."},
    {t:"Úsudek je neplatný, protože P(k) není v žádném předpokladu.", ok:false, why:"1+3 → S(k), s ¬S(y) ∨ P(y) (y/k) → P(k), s ¬P(k) → #. Platný."},
    {t:"K # stačí 3 kroky rezoluce.", ok:true, why:"S(k), P(k), #. Přesně 3."}
   ]},
@@ -99,10 +99,10 @@ TfTest.mount("tJ",[
    {t:"Úsudek je platný.", ok:true, why:"× je v L∩S∩V, tedy i v S∩V."},
    {t:"Kdyby 2. předpoklad zněl „Někteří sportovci nejsou lékaři“, úsudek by byl platný.", ok:false, why:"× do S mimo L. Ta část je rozdělená kruhem V, obě půlky volné → × na čáru → neplatný."}
   ]},
- {q:"<div class='usudek'>Žádný politik (P) není poctivý (Po).<br>Někteří poctiví jsou bohatí (B).<hr>Někteří bohatí nejsou politici.</div>",
+ {q:"<div class='usudek'>Žádný politik (P) není poctivý (C).<br>Někteří poctiví jsou bohatí (B).<hr>Někteří bohatí nejsou politici.</div>",
   items:[
-   {t:"Průnik P a Po je celý šedý.", ok:true, why:"„Žádný P není Po“."},
-   {t:"× leží v průniku Po a B mimo P.", ok:true, why:"Část Po∩B uvnitř P je šedá, takže × jde do volné."},
+   {t:"Průnik P a C je celý šedý.", ok:true, why:"„Žádný P není C“."},
+   {t:"× leží v průniku C a B mimo P.", ok:true, why:"Část C∩B uvnitř P je šedá, takže × jde do volné."},
    {t:"Úsudek je platný.", ok:true, why:"× je v B a mimo P."},
    {t:"Ze stejných předpokladů plyne i „Někteří politici jsou bohatí“.", ok:false, why:"V P∩B žádný × není. Nevyplývá."}
   ]},
