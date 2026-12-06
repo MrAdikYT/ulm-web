@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spojky, formalizace, tabulky</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.res{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.7;overflow-x:auto;margin:8px 0}
+.zad{font-size:1.08rem;margin:18px 0 4px}
+.zad .t{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+table.tt{border-collapse:collapse;font-family:var(--mono);margin:8px 0}
+table.tt th,table.tt td{border:1px solid var(--line);padding:3px 9px;text-align:center}
+table.tt tr.y td{background:var(--ok-soft)}
+table.tt tr.n td{background:var(--bad-soft)}
+.wrap{overflow-x:auto}
+.us{font-style:italic;line-height:1.6;margin:6px 0}
+.us hr{border:0;border-top:1px solid var(--ink);width:min(320px,80%);margin:3px 0}
+@media(max-width:600px){pre.res{white-space:pre-wrap;font-size:.86rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/ulm-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Rozcestník</a> · <a href="0013-usudky-uvod.html">Úsudky: kdy je úsudek platný</a></nav>
+<header class="lesson">
+<div class="kicker">ULM · cvičení 1 · výroková logika</div>
+<h1>Spojky, formalizace, tabulky</h1>
+<p class="lede">Asi 15 minut. Spojky, převod vět do formulí a pravdivostní tabulka.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> převést větu na formuli, sestavit tabulku a z ní poznat tautologii a ověřit úsudek.</p>
+
+<h2>1. Výrok a spojky</h2>
+<p><b>Výrok</b> je věta, o které má smysl říct, že je pravdivá (1), nebo nepravdivá (0). Jednoduché výroky značíme písmeny p, q, r…</p>
+<p>Ze dvou výroků uděláš složený pomocí <b>spojky</b>. Co spojka udělá s hodnotami, ukazuje tabulka. Řádky jsou v pořadí 00, 01, 10, 11, stejně jako na cvičení.</p>
+<div class="wrap"><table class="tt">
+<tr><th>p</th><th>q</th><th>¬p</th><th>p ∧ q</th><th>p ∨ q</th><th>p ⊃ q</th><th>p ≡ q</th><th>XOR</th><th>p ↑ q</th><th>p ↓ q</th></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+</table></div>
+<ul>
+<li><b>¬ negace</b>: otočí hodnotu.</li>
+<li><b>∧ konjunkce</b> („a“): 1 jen když platí obě.</li>
+<li><b>∨ disjunkce</b> („nebo“): 0 jen když neplatí ani jedna.</li>
+<li><b>⊃ implikace</b> („jestliže…, pak“): 0 <b>jen</b> pro 1 ⊃ 0. Je to slib: „Budeš-li hodný, dostaneš lyže.“ Porušený je jen tehdy, když jsi hodný a lyže nedostaneš.</li>
+<li><b>≡ ekvivalence</b> („právě tehdy, když“): 1 když mají obě stejnou hodnotu.</li>
+<li><b>XOR</b> („buď…, anebo“) je opak ekvivalence, píše se ¬(p ≡ q). <b>↑ NAND</b> = ¬(p ∧ q), <b>↓ NOR</b> = ¬(p ∨ q).</li>
+</ul>
+
+<h2>2. Formalizace: z češtiny do formule</h2>
+<p>Každému jednoduchému výroku dej písmeno a napiš, co znamená. Pak najdi spojky:</p>
+<div class="wrap"><table class="tt" style="font-family:inherit">
+<tr><th>česky</th><th>spojka</th></tr>
+<tr><td>a, ale, ačkoliv, zatímco</td><td>∧</td></tr>
+<tr><td>nebo</td><td>∨</td></tr>
+<tr><td>buď…, anebo</td><td>¬(p ≡ q)</td></tr>
+<tr><td>ani…, ani…</td><td>¬p ∧ ¬q</td></tr>
+<tr><td>jestliže p, pak q · když p, tak q · je-li p, q · q, pokud p</td><td>p ⊃ q</td></tr>
+<tr><td><b>pouze když</b> p, q · q, <b>jen když</b> p</td><td>q ⊃ p</td></tr>
+<tr><td>právě tehdy, když · tehdy a jen tehdy, když</td><td>≡</td></tr>
+<tr><td>není pravda, že</td><td>¬</td></tr>
+</table></div>
+<div class="box trap"><b>„Pouze když“ otáčí šipku.</b> „Pouze pokud se zlepší stav mého účtu (z), půjdu na pivo (p).“ je <span class="f">p ⊃ z</span>. Když jdu na pivo, musel se zlepšit účet. Obyčejné „Pokud se zlepší účet, půjdu na pivo.“ je naopak <span class="f">z ⊃ p</span>.</div>
+<p>Příklady z cvičení 1:</p>
+<pre class="res">Prší nebo se setmělo.                             p ∨ s
+Buď svítí slunce, nebo se setmělo.                ¬(l ≡ s)
+Když se setmí, tak bude noc.                      s ⊃ n
+Prší a venku se setmělo, tato noc nebude krátká.  p ∧ s ∧ ¬k
+Číslo je sudé právě tehdy, když je dělitelné 2.   s ≡ d
+Není pravda, že dvojka je sudá i lichá.           ¬(s ∧ l)
+Jestliže je 6 sudá, pak není prvočíslem.          s ⊃ ¬p</pre>
+
+<h2>3. Tautologie, splnitelná, kontradikce</h2>
+<p>Dosadit do formule nuly a jedničky za všechna písmena se říká <b>ohodnocení</b>. Ohodnocení, ve kterém formule vyjde 1, je její <b>model</b>.</p>
+<ul>
+<li><b>Tautologie</b>: vyjde 1 v <b>každém</b> řádku tabulky.</li>
+<li><b>Splnitelná</b>: vyjde 1 aspoň v jednom řádku (má aspoň jeden model).</li>
+<li><b>Kontradikce</b> (nesplnitelná): vyjde 0 ve všech řádcích.</li>
+</ul>
+<p>Tautologie je taky splnitelná. Na otázku „splnitelná, tautologie, nebo kontradikce?“ ale odpovídáš tím nejpřesnějším: když je to tautologie, napiš tautologie.</p>
+
+<h2>4. Pravdivostní tabulka krok za krokem</h2>
+<p>Formule <span class="f">(p ⊃ q) ≡ (p ∧ ¬q)</span> (cvičení 1, 3c):</p>
+<ol>
+<li>Písmena jsou 2, řádků je 2² = 4. Pro 3 písmena 8 řádků. Piš je v pořadí 00, 01, 10, 11.</li>
+<li>Pojmenuj si části: A = p ⊃ q, B = p ∧ ¬q. Každá dostane svůj sloupec.</li>
+<li>Poslední sloupec spočítej ze sloupců A a B.</li>
+</ol>
+<table class="tt"><tr><th>p</th><th>q</th><th>A: p ⊃ q</th><th>B: p ∧ ¬q</th><th>A ≡ B</th></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></table>
+<p>V posledním sloupci jsou samé nuly, formule je <b>kontradikce</b>. Dává to smysl: B je přesně negace A, takže nikdy nemají stejnou hodnotu.</p>
+
+<h2>5. Úsudek tabulkou</h2>
+<p>Do jedné tabulky dej sloupec pro každý předpoklad a pro závěr. Pak se dívej <b>jen na řádky, kde jsou všechny předpoklady 1</b>.</p>
+<ul><li>Ve všech těch řádcích je závěr 1: úsudek je <b>platný</b>.</li>
+<li>Aspoň v jednom je závěr 0: <b>neplatný</b>, ten řádek je protipříklad.</li></ul>
+<div class="us">Pokud si mohu vybrat (m), tak si vyberu iPhone (v).<br>Nemohu si vybrat.<hr>Nevyberu si iPhone.</div>
+<table class="tt"><tr><th>m</th><th>v</th><th>m ⊃ v</th><th>¬m</th><th>¬v</th></tr>
+<tr class="y"><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr class="n"><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></table>
+<p>Předpoklady jsou 1 v prvních dvou řádcích. Ve druhém je závěr 0, úsudek je <b>neplatný</b>. Protipříklad m = 0, v = 1: vybrat si nemůžu, a iPhone stejně dostanu.</p>
+<p>Tabulka má 2ⁿ řádků, u 4 písmen už 16. Rychlejší je sémantický spor, ten je v další lekci.</p>
+
+<h2>Zkus sám (cvičení 1)</h2>
+<p class="zad"><span class="t">a) Tabulkou: splnitelná, tautologie, nebo kontradikce? Najdi modely.</span><span class="f">(p ∧ ¬q) ⊃ (¬p ⊃ (q ∨ p))</span></p>
+<details class="recall"><summary>Řešení</summary>
+<table class="tt"><tr><th>p</th><th>q</th><th>A: p ∧ ¬q</th><th>B: q ∨ p</th><th>C: ¬p ⊃ B</th><th>A ⊃ C</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr></table>
+<p><b>Tautologie</b>, modely jsou všechna 4 ohodnocení.</p>
+</details>
+<p class="zad"><span class="t">b) Tabulkou:</span><span class="f">[(p ∨ ¬q) ∧ ¬(p ∧ q)] ⊃ (¬p ∨ q)</span></p>
+<details class="recall"><summary>Řešení</summary>
+<table class="tt"><tr><th>p</th><th>q</th><th>A: p ∨ ¬q</th><th>B: ¬(p ∧ q)</th><th>C: ¬p ∨ q</th><th>(A ∧ B) ⊃ C</th></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr></table>
+<p><b>Splnitelná</b>. Modely: p=0 q=0, p=0 q=1, p=1 q=1.</p>
+</details>
+<p class="zad"><span class="t">c) Tabulkou ověř úsudek:</span><div class="us">Pokud si mohu vybrat, tak si vyberu iPhone.<br>Nemohu si vybrat.<hr>Dostanu Huawei.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<p>m, v, h. Předpoklady m ⊃ v a ¬m jsou 1 ve všech řádcích s m = 0. Mezi nimi jsou i řádky s h = 0, například m=0, v=0, h=0. <b>Neplatný</b>, Huawei s předpoklady vůbec nesouvisí.</p>
+</details>
+<p class="zad"><span class="t">d) Tabulkou ověř úsudek:</span><div class="us">Má přednášku nebo se toulá po škole.<br>Jestliže má přednášku, pak se jedná o vzorného studenta.<hr>Jestliže se nejedná o vzorného studenta, pak se toulá po škole.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<p>p = má přednášku, t = toulá se, v = vzorný student. Formule: p ∨ t, p ⊃ v ⊨ ¬v ⊃ t.</p>
+<table class="tt"><tr><th>p</th><th>v</th><th>t</th><th>p ∨ t</th><th>p ⊃ v</th><th>¬v ⊃ t</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr class="y"><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr class="y"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr class="y"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr class="y"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>
+<p>Ve všech zelených řádcích (předpoklady 1) je závěr 1. <b>Platný.</b></p>
+</details>
+<p class="zad"><span class="t">e) Tabulkou ověř úsudek:</span><div class="us">Není pravda, že student umí Javu a C++.<br>Student neumí Javu.<hr>Student neumí C++.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<p>¬(j ∧ c), ¬j ⊨ ¬c. Řádek j = 0, c = 1: předpoklady ¬(0 ∧ 1) = 1 a ¬j = 1, závěr ¬c = 0. <b>Neplatný</b>, student může umět jen C++.</p>
+</details>
+
+<h2>Procvič</h2>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> zadání a řešení cvičení 1, přednáška Úvod do logického myšlení (tabulka spojek, splnitelnost, model, vyplývání).</p>
+<p><b>Další:</b> <a href="0015-semanticky-spor.html">Sémantický spor a negace</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=5"></script>
+<script>
+Quiz.mount("q",[
+ {q:"<span class='f'>p ⊃ q</span> je nepravdivá, právě když:",
+  a:["p = 0 a q = 1","p = 1 a q = 0","p = 0 a q = 0"], ok:1,
+  why:"Implikace je slib. Porušený je jen tehdy, když předpoklad platí (1) a závěr ne (0)."},
+ {q:"„Pouze když se učím (u), projdu (p).“",
+  a:["<span class='f'>p ⊃ u</span>","<span class='f'>u ⊃ p</span>","<span class='f'>u ≡ p</span>"], ok:0,
+  why:"„Pouze když“ otáčí šipku: když projdu, musel jsem se učit."},
+ {q:"„Pavel nefandí ani Spartě (s), ani Slavii (l).“",
+  a:["<span class='f'>¬s ∨ ¬l</span>","<span class='f'>¬(s ∧ l)</span>","<span class='f'>¬s ∧ ¬l</span>"], ok:2,
+  why:"„Ani…, ani“ znamená, že neplatí ani jedno: ¬s ∧ ¬l."},
+ {q:"Formule vyšla 1 ve třech řádcích ze čtyř. Je:",
+  a:["splnitelná","tautologie","kontradikce"], ok:0,
+  why:"Má model, ale ne v každém řádku. Tautologie by musela mít samé jedničky."},
+ {q:"Kolik řádků má tabulka pro formuli s písmeny p, q, r?",
+  a:["šest řádků","osm řádků","devět řádků"], ok:1,
+  why:"2³ = 8. Každé písmeno zdvojnásobí počet řádků."},
+ {q:"Úsudek tabulkou: na které řádky se díváš?",
+  a:["kde je závěr roven 1","kde jsou všechny hodnoty 0","kde jsou premisy všechny 1"], ok:2,
+  why:"Platný znamená: kdykoliv jsou všechny premisy 1, je i závěr 1. Ostatní řádky nehrají roli."},
+ {q:"„Buď půjdu do kina (k), anebo zůstanu doma (d).“",
+  a:["<span class='f'>k ∨ d</span>","<span class='f'>¬(k ≡ d)</span>","<span class='f'>k ∧ ¬d</span>"], ok:1,
+  why:"Buď, anebo je vylučovací (XOR): platí právě jedno, tedy ne obě stejně."}
+]);
+</script>
+</body>
+</html>

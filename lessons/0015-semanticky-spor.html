@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sémantický spor a negace</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.res{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.7;overflow-x:auto;margin:8px 0}
+.zad{font-size:1.08rem;margin:18px 0 4px}
+.zad .t{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+table.tt{border-collapse:collapse;font-family:var(--mono);margin:8px 0}
+table.tt th,table.tt td{border:1px solid var(--line);padding:3px 9px;text-align:center}
+table.tt tr.y td{background:var(--ok-soft)}
+table.tt tr.n td{background:var(--bad-soft)}
+.wrap{overflow-x:auto}
+.us{font-style:italic;line-height:1.6;margin:6px 0}
+.us hr{border:0;border-top:1px solid var(--ink);width:min(320px,80%);margin:3px 0}
+@media(max-width:600px){pre.res{white-space:pre-wrap;font-size:.86rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/ulm-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Rozcestník</a> · <a href="0014-spojky-tabulky.html">Spojky, formalizace, tabulky</a></nav>
+<header class="lesson">
+<div class="kicker">ULM · cvičení 2 · výroková logika</div>
+<h1>Sémantický spor a negace</h1>
+<p class="lede">Asi 20 minut. Hlavní metoda výrokové logiky na test i na písemku.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> sporem rozhodnout tautologie / splnitelná / kontradikce, ověřit úsudek a negovat větu.</p>
+
+<h2>1. K čemu to je</h2>
+<p>Tabulka má 2ⁿ řádků. Sémantický spor je rychlejší: místo všech řádků hledáš jen ten jeden „špatný“.</p>
+<div class="box rule"><b>Myšlenka:</b> předpokládám opak toho, co chci dokázat. Když z toho vyjde nesmysl (stejné písmeno je jednou 1 a jednou 0), byl předpoklad špatně.</div>
+
+<h2>2. Jak se to píše</h2>
+<ol>
+<li>Napiš formuli na jeden řádek.</li>
+<li>Pod <b>hlavní spojku</b> (tu, která drží celou formuli) napiš předpoklad. U tautologie <b>0</b>.</li>
+<li>Pod ni postupně dopisuj hodnoty jejích částí, vždy o řádek níž, a šipkou ukaž, odkud plynou. Tak se dostaneš až k písmenům.</li>
+<li>Když stejné písmeno dostane 1 i 0 (nebo spojka vyjde jinak, než má), spoj je čarou: <b>spor</b>.</li>
+</ol>
+<p>Jak sestoupit o úroveň níž, říká tabulka spojek. Některé hodnoty jsou <b>jednoznačné</b>:</p>
+<pre class="res">A ∧ B = 1   →  A = 1, B = 1
+A ∨ B = 0   →  A = 0, B = 0
+A ⊃ B = 0   →  A = 1, B = 0
+¬A = 1      →  A = 0          ¬A = 0  →  A = 1</pre>
+<p>Ostatní (třeba A ∨ B = 1 nebo A ⊃ B = 1) jednoznačné nejsou. Ty nech být a vrať se k nim, až budeš znát hodnotu jedné části: A ⊃ B = 1 a A = 1 dá B = 1.</p>
+
+<h2>3. Tautologie: předpokládám 0</h2>
+<p>Cvičení 2, 1a: <span class="f">(p ∧ ¬q) ⊃ (¬p ⊃ (q ∨ p))</span></p>
+<div id="s1"></div>
+<p>Postup slovy: implikace = 0, tak levá část 1 a pravá 0. Levé ∧ = 1, tak p = 1 a ¬q = 1. Pravá ⊃ = 0, tak ¬p = 1 (p = 0) a q ∨ p = 0. Písmeno p vyšlo 1 i 0, to je spor.</p>
+<p>Cvičení 2, 1d: <span class="f">(p ⊃ q) ⊃ (¬q ⊃ ¬p)</span></p>
+<div id="s2"></div>
+
+<h2>4. Kontradikce: předpokládám 1</h2>
+<p>Když chceš ukázat, že formule <b>nikdy</b> není pravdivá, předpokládej 1. Cvičení 2, 1c: <span class="f">(p ⊃ q) ∧ (p ∧ ¬q)</span></p>
+<div id="s3"></div>
+
+<h2>5. Když spor nevyjde</h2>
+<p>Cvičení 2, 1b: <span class="f">[(p ∨ ¬q) ∧ ¬(p ∧ q)] ⊃ (¬p ∨ q)</span>. Předpoklad 0:</p>
+<div id="s4"></div>
+<p>Teď víš, že tautologie to není. Je to kontradikce? Zkus předpoklad 1, nebo rovnou najdi jedno ohodnocení, kde vyjde 1:</p>
+<div id="s5"></div>
+<div class="box rule"><b>Shrnutí.</b> Předpoklad 0 dá spor → tautologie. Předpoklad 1 dá spor → kontradikce. Ani jeden spor → splnitelná (není ani jedno).</div>
+<div class="box trap"><b>Pozor na větvení.</b> Když se nikde nedá pokračovat jednoznačně, musíš zkusit všechny možnosti (A ∨ B = 1: buď A = 1, nebo B = 1). Tautologie je to jen tehdy, když spor vyjde <b>v každé větvi</b>.</div>
+
+<h2>6. Úsudek sporem</h2>
+<p>Předpoklady dostanou <b>1</b>, závěr <b>0</b>. Spor → platný. Bez sporu → neplatný a hodnoty, které ti vyšly, jsou protipříklad. Mezi předpoklady a závěr píšeš čárky a ⊨.</p>
+<p>Cvičení 2, 2a. h = budu hodný, i = dostanu iPhone:</p>
+<div class="us">Pokud budu hodný, dostanu iPhone.<br>Budu hodný.<hr>Dostanu iPhone.</div>
+<div id="s6"></div>
+<p>Cvičení 2, 2b. s = svítí slunce, b = nosím brýle:</p>
+<div class="us">Nesvítí slunce nebo nosím sluneční brýle.<br>Nesvítí slunce.<hr>Nenosím sluneční brýle.</div>
+<div id="s7"></div>
+<p>Cvičení 2, 2f. s = svítí slunce, p = prší, v = piju pivo:</p>
+<div class="us">Svítí slunce a prší.<br>Neprší.<hr>Piju pivo.</div>
+<div id="s8"></div>
+
+<h2>7. Negace</h2>
+<p>Negovat větu znamená napsat větu, která platí přesně tehdy, když původní neplatí. Napřed formalizuj, pak přepisuj podle pravidel:</p>
+<pre class="res">¬(α ∧ β)  ⇔  ¬α ∨ ¬β          De Morgan
+¬(α ∨ β)  ⇔  ¬α ∧ ¬β          De Morgan
+¬(α ⊃ β)  ⇔  α ∧ ¬β           negace implikace
+(α ⊃ β)   ⇔  ¬α ∨ β
+(α ≡ β)   ⇔  (α ⊃ β) ∧ (β ⊃ α)
+¬¬α       ⇔  α</pre>
+<p>Ukázky z cvičení 2:</p>
+<pre class="res">Budu se procházet nebo si zazpívám.        p ∨ z
+¬(p ∨ z) ⇔ ¬p ∧ ¬z                          Nebudu se procházet ani si zpívat.
+
+Je-li středa, je schůze.                   s ⊃ ch
+¬(s ⊃ ch) ⇔ s ∧ ¬ch                         Je středa a není schůze.
+
+Umím programovat v Javě, ale neumím C++.   j ∧ ¬c
+¬(j ∧ ¬c) ⇔ ¬j ∨ c                          Neumím Javu nebo umím syntaxi C++.</pre>
+<div class="box trap"><b>Negace implikace není implikace.</b> „Je-li středa, je schůze“ se neguje na „Je středa <b>a</b> není schůze“, ne na „Jestliže není středa, není schůze“.</div>
+
+<h2>Zkus sám (cvičení 2)</h2>
+<p class="zad"><span class="t">a) Sporem ověř:</span><div class="us">Má přednášku (p) nebo se toulá po škole (t).<br>Jestliže má přednášku, pak se jedná o vzorného studenta (v).<hr>Jestliže se nejedná o vzorného studenta, pak se toulá po škole.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">p ∨ t = 1,  p ⊃ v = 1,  ¬v ⊃ t = 0
+z ¬v ⊃ t = 0:   ¬v = 1 → v = 0,  t = 0
+p ∨ t = 1 a t = 0   →  p = 1
+p ⊃ v = 1 ⊃ 0 = 0, ale má být 1   SPOR</pre><p><b>Platný.</b></p>
+</details>
+<p class="zad"><span class="t">b) Sporem ověř:</span><div class="us">Jestliže se problému věnuji (v), tak ho vyřeším (ř).<br>Jestliže se problému nevěnuji, pak mám na práci něco jiného (j).<hr>Vyřeším ten problém nebo mám na práci něco jiného.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">v ⊃ ř = 1,  ¬v ⊃ j = 1,  ř ∨ j = 0
+z ř ∨ j = 0:     ř = 0,  j = 0
+v ⊃ ř = 1 a ř = 0    →  v = 0
+¬v ⊃ j = 1 ⊃ 0 = 0, ale má být 1   SPOR</pre><p><b>Platný.</b></p>
+</details>
+<p class="zad"><span class="t">c) Sporem ověř:</span><div class="us">Jestliže pracuji (p), potom vydělávám peníze (v), ale jestliže jsem líný (l), pak si užívám (u).<br>Buď pracuji nebo jsem líný.<br>Nicméně, jestliže jsem líný, pak nevydělávám, zatímco jestliže pracuji, pak si neužívám.<hr>Proto si užívám.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">(p ⊃ v) ∧ (l ⊃ u) = 1,  p ∨ l = 1,  (l ⊃ ¬v) ∧ (p ⊃ ¬u) = 1,  u = 0
+l ⊃ u = 1 a u = 0      →  l = 0
+p ∨ l = 1 a l = 0      →  p = 1
+p ⊃ v = 1 a p = 1      →  v = 1
+l ⊃ ¬v = 0 ⊃ 0 = 1     sedí
+p ⊃ ¬u = 1 ⊃ 1 = 1     sedí</pre>
+<p>Spor nevyšel, <b>neplatný</b>. Protipříklad p = 1, v = 1, l = 0, u = 0: pracuji, vydělávám, nejsem líný a neužívám si.</p>
+</details>
+<p class="zad"><span class="t">d) Neguj slovně i formálně:</span>Pouze když píšu program (p), přemýšlím, jestli funguje (f).</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">f ⊃ p
+¬(f ⊃ p) ⇔ f ∧ ¬p</pre><p>Přemýšlím, jestli program funguje, a nepíšu program.</p>
+</details>
+<p class="zad"><span class="t">e) Neguj:</span>Program funguje (f) právě tehdy, když je správně napsaný (p).</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">f ≡ p
+¬(f ≡ p) ⇔ ¬[(f ⊃ p) ∧ (p ⊃ f)]
+         ⇔ ¬(f ⊃ p) ∨ ¬(p ⊃ f)
+         ⇔ (f ∧ ¬p) ∨ (p ∧ ¬f)</pre><p>Program funguje a není správně napsaný, nebo je správně napsaný a nefunguje.</p>
+</details>
+<p class="zad"><span class="t">f) Neguj:</span>Jestliže nevěnuji řešení dostatek času (v), je výsledek nejistý (j = výsledek je jistý) a musím začít znovu (z).</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">¬v ⊃ (¬j ∧ z)
+¬[¬v ⊃ (¬j ∧ z)] ⇔ ¬v ∧ ¬(¬j ∧ z) ⇔ ¬v ∧ (j ∨ ¬z)</pre><p>Nevěnuji řešení dostatek času a výsledek je jistý nebo nemusím začít znovu.</p>
+</details>
+<p class="zad"><span class="t">g) Neguj:</span>Petr a Pavel věří v budoucnost IT, Tomáš a Emil kroutí hlavou.</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">(p ∧ l) ∧ (t ∧ e)
+¬[(p ∧ l) ∧ (t ∧ e)] ⇔ (¬p ∨ ¬l) ∨ (¬t ∨ ¬e)</pre><p>Petr nebo Pavel nevěří v budoucnost IT, nebo Tomáš nebo Emil nekroutí hlavou.</p>
+</details>
+<p class="zad"><span class="t">h) Neguj:</span>Budete-li mít dobré výsledky (d), nebudete mít problém ve škole (p) a budete v pohodě (v).</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">d ⊃ (¬p ∧ v)
+¬[d ⊃ (¬p ∧ v)] ⇔ d ∧ ¬(¬p ∧ v) ⇔ d ∧ (p ∨ ¬v)</pre><p>Budete mít dobré výsledky a budete mít problém ve škole nebo nebudete v pohodě. Pozor, závorka je kolem „p ∨ ¬v“, ne kolem „d ∧ p“.</p>
+</details>
+
+<h2>Procvič</h2>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> zadání a řešení cvičení 2 (zápis sporu pod formulí s šipkami je převzatý odtud) a přednáška VL – ekvivalentní úpravy (důkaz tautologie sporem, negace).</p>
+<p><b>Další:</b> <a href="0016-upravy-normalni-formy.html">Ekvivalentní úpravy, UDNF a UKNF</a></p>
+</footer>
+</main>
+<script src="../assets/strom.js?v=1"></script>
+<script>
+Strom.draw("s1",['⊃',0,['∧',1,['p','1!'],['¬',1,['q',0]]],['⊃',0,['¬',1,['p','0!']],['∨',0,['q',0],['p',0]]]],{caption:"Vlevo vyšlo p = 1, vpravo p = 0. To nejde naráz → <b>spor</b> → formule je tautologie."});
+Strom.draw("s2",['⊃',0,['⊃','1!',['p','1@4'],['q','0@4']],['⊃',0,['¬',1,['q',0]],['¬',0,['p',1]]]],{caption:"Zprava vyšlo p = 1, q = 0. Levá implikace má být 1, ale 1 ⊃ 0 = 0 → <b>spor</b>. Tautologie."});
+Strom.draw("s3",['∧',1,['⊃','1!',['p','1@3'],['q','0@3']],['∧',1,['p',1],['¬',1,['q',0]]]],{caption:"Předpoklad = 1. Zprava p = 1, q = 0, pak p ⊃ q = 0, ale má být 1 → <b>spor</b>. Formule nemůže být 1, je to kontradikce."});
+Strom.draw("s4",['⊃',0,['∧',1,['∨',1,['p',1],['¬',1,['q',0]]],['¬',1,['∧',0,['p',1],['q',0]]]],['∨',0,['¬',0,['p',1]],['q',0]]],{caption:"Všechno sedí, spor nevyšel. Ohodnocení p = 1, q = 0 dává formuli 0, takže není tautologie."});
+Strom.draw("s5",['⊃',1,['∧',1,['∨',1,['p',0],['¬',1,['q',0]]],['¬',1,['∧',0,['p',0],['q',0]]]],['∨',1,['¬',1,['p',0]],['q',0]]],{caption:"Pro p = 0, q = 0 vyjde formule 1. Má model, takže není kontradikce → <b>splnitelná</b>."});
+Strom.draw("s6",[['⊃',1,['h',1],['i','1!']],['h',1],['i','0!']],{usudek:true,caption:"Z h ⊃ i = 1 a h = 1 musí být i = 1. Závěr ale říká i = 0 → <b>spor</b> → úsudek je platný."});
+Strom.draw("s7",[['∨',1,['¬','1@2',['s','0@3']],['b','1@2']],['¬',1,['s',0]],['¬',0,['b',1]]],{usudek:true,caption:"s = 0, b = 1. První předpoklad: 1 ∨ 1 = 1, sedí. Spor nevyšel → <b>neplatný</b>, protipříklad s = 0, b = 1."});
+Strom.draw("s8",[['∧',1,['s',1],['p','1!']],['¬',1,['p','0!']],['v',0]],{usudek:true,caption:"Spor vyšel už mezi předpoklady (p = 1 i p = 0). Úsudek je <b>platný</b>, předpoklady jsou ve sporu."});
+</script>
+<script src="../assets/quiz.js?v=5"></script>
+<script>
+Quiz.mount("q",[
+ {q:"Ověřuji sporem, že formule je tautologie. Pod hlavní spojku napíšu:",
+  a:["hodnotu 1","hodnotu 0","obě hodnoty"], ok:1,
+  why:"Předpokládám opak: že formule může být nepravdivá. Spor pak znamená, že nemůže."},
+ {q:"Ověřuji, že formule je kontradikce. Předpokládám, že je:",
+  a:["pravdivá, tedy 1","nepravdivá, tedy 0","nezjištěná, tedy ?"], ok:0,
+  why:"Kontradikce nemá být nikdy 1. Předpokládám 1 a hledám spor."},
+ {q:"Úsudek sporem: předpoklady a závěr dostanou:",
+  a:["předpoklady 0, závěr 1","předpoklady 1, závěr 1","předpoklady 1, závěr 0"], ok:2,
+  why:"Hledám protipříklad: premisy pravdivé a závěr nepravdivý."},
+ {q:"U úsudku spor nevyšel. Úsudek je:",
+  a:["neplatný","platný","sporný"], ok:0,
+  why:"Hodnoty, které vyšly, jsou protipříklad: premisy 1, závěr 0."},
+ {q:"Která hodnota se rozepíše jednoznačně?",
+  a:["<span class='f'>A ∨ B = 1</span>","<span class='f'>A ⊃ B = 0</span>","<span class='f'>A ∧ B = 0</span>"], ok:1,
+  why:"Implikace je 0 jen jako 1 ⊃ 0. Ostatní mají víc možností."},
+ {q:"Negace věty „Je-li středa, je schůze.“",
+  a:["Není středa a je schůze.","Není středa, není schůze.","Je středa a není schůze."], ok:2,
+  why:"¬(s ⊃ ch) ⇔ s ∧ ¬ch. Negace implikace je konjunkce."},
+ {q:"Pomocí sémantického sporu můžeme (vyber pravdivé):",
+  a:["najít všechny důsledky předpokladů","najít ohodnocení, kde je formule 0","sestrojit UDNF dané formule"], ok:1,
+  why:"Když spor nevyjde, hodnoty, které vyšly, jsou ohodnocení, ve kterém je formule nepravdivá. Takhle se ptal vzorový test 1."},
+ {q:"<span class='f'>¬(p ∨ q)</span> je totéž co:",
+  a:["<span class='f'>¬p ∨ ¬q</span>","<span class='f'>¬p ∧ ¬q</span>","<span class='f'>p ∧ ¬q</span>"], ok:1,
+  why:"De Morgan: negace jde dovnitř a ∨ se změní na ∧."}
+]);
+</script>
+</body>
+</html>

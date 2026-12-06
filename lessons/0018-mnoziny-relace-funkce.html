@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Množiny, relace, funkce</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.res{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.7;overflow-x:auto;margin:8px 0}
+.zad{font-size:1.08rem;margin:18px 0 4px}
+.zad .t{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+table.tt{border-collapse:collapse;font-family:var(--mono);margin:8px 0}
+table.tt th,table.tt td{border:1px solid var(--line);padding:3px 9px;text-align:center}
+table.tt tr.y td{background:var(--ok-soft)}
+table.tt tr.n td{background:var(--bad-soft)}
+.wrap{overflow-x:auto}
+.us{font-style:italic;line-height:1.6;margin:6px 0}
+.us hr{border:0;border-top:1px solid var(--ink);width:min(320px,80%);margin:3px 0}
+@media(max-width:600px){pre.res{white-space:pre-wrap;font-size:.86rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/ulm-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Rozcestník</a> · <a href="0017-rezoluce-vl.html">Rezoluce ve výrokové logice</a></nav>
+<header class="lesson">
+<div class="kicker">ULM · cvičení 5 · množiny</div>
+<h1>Množiny, relace, funkce</h1>
+<p class="lede">Asi 20 minut. Základy, na kterých stojí predikátová logika a Vennovy diagramy.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> rozlišit ∈ a ⊆, spočítat sjednocení, průnik i potenční množinu, určit vlastnosti relace a poznat funkci.</p>
+
+<h2>1. Množina a prvek</h2>
+<p>Množina je soubor prvků a je jimi úplně určená. Na pořadí ani opakování nezáleží: <span class="f">{a, b} = {b, a} = {a, b, a}</span>. Prvkem může být i jiná množina, a pak je to <b>jeden</b> prvek: <span class="f">{a, {a}}</span> má 2 prvky, a a {a}.</p>
+<p>∅ je prázdná množina, nemá žádný prvek. Pozor: <span class="f">{∅}</span> už má jeden prvek, a to ∅.</p>
+<div class="box rule"><b>∈ vs ⊆</b><br>
+<span class="f">x ∈ A</span>: x je <b>jeden z prvků</b> A. Hledáš x v seznamu prvků.<br>
+<span class="f">X ⊆ A</span>: <b>každý prvek</b> X je i v A. Rozbalíš X a kontroluješ prvek po prvku.</div>
+<pre class="res">A = {1, {1}, {1, 2}}
+{1} ∈ A     ANO    {1} je druhý prvek
+{1} ⊆ A     ANO    jediný prvek 1 je v A
+{2} ⊆ A     NE     2 v A samo není
+2 ∈ A       NE
+∅ ⊆ A       ANO    prázdná množina je podmnožinou každé množiny</pre>
+
+<h2>2. Operace</h2>
+<pre class="res">A ∪ B = {x | x ∈ A ∨ x ∈ B}        sjednocení    {a,b,c} ∪ {c,d,e} = {a,b,c,d,e}
+A ∩ B = {x | x ∈ A ∧ x ∈ B}        průnik        {a,b,c} ∩ {c,d,e} = {c}
+A \ B = {x | x ∈ A ∧ x ∉ B}        rozdíl        {a,b,c} \ {c,d,e} = {a,b}
+A' = U \ A                         doplněk A vzhledem k U
+A ⊂ B  ⇔  A ⊆ B a A ≠ B            vlastní podmnožina
+A = B  ⇔  A ⊆ B a B ⊆ A
+P(A) = {B | B ⊆ A}                 potenční množina (značí se i 2^A)
+A × B = {(a, b) | a ∈ A, b ∈ B}    kartézský součin</pre>
+<p><b>Potenční množina</b> jsou všechny podmnožiny, včetně ∅ a A samotné. Má 2<sup>|A|</sup> prvků:</p>
+<pre class="res">P({a, b}) = {∅, {a}, {b}, {a, b}}                  4 = 2²
+P({a, {a}}) = {∅, {a}, {{a}}, {a, {a}}}            4 = 2²</pre>
+<p><b>Kartézský součin</b> jsou uspořádané dvojice. Tady na pořadí záleží: (a, b) ≠ (b, a).</p>
+<pre class="res">{a1, a2} × {b1, b2} = {(a1,b1), (a1,b2), (a2,b1), (a2,b2)}</pre>
+
+<h2>3. Relace a její vlastnosti</h2>
+<p><b>Relace</b> mezi A a B je libovolná podmnožina A × B, tedy nějaké dvojice. Binární relace <b>na</b> A je podmnožina A × A.</p>
+<div class="wrap"><table class="tt" style="font-family:inherit">
+<tr><th>zkratka</th><th>vlastnost</th><th>jak ji poznat</th></tr>
+<tr><td>Re</td><td>reflexivní</td><td>pro <b>každé</b> x z A je tam (x, x)</td></tr>
+<tr><td>IRe</td><td>ireflexivní</td><td>není tam <b>žádné</b> (x, x)</td></tr>
+<tr><td>Sym</td><td>symetrická</td><td>ke každé (x, y) je tam i (y, x)</td></tr>
+<tr><td>Asym</td><td>asymetrická</td><td>k žádné (x, y) tam není (y, x), ani (x, x)</td></tr>
+<tr><td>AntiSym</td><td>antisymetrická</td><td>(x, y) i (y, x) naráz jen když x = y</td></tr>
+<tr><td>Tranzit</td><td>tranzitivní</td><td>z (x, y) a (y, z) plyne, že je tam (x, z)</td></tr>
+</table></div>
+<p>Cvičení 5, příklad 5, na A = {1, 2, 3}:</p>
+<pre class="res">a) {(1,1), (2,2), (3,3)}                 Re, Sym, AntiSym, Tranzit
+b) {(1,1), (2,2), (3,3), (1,2), (2,1)}   Re, Sym, Tranzit
+c) {(1,1), (2,2), (1,2), (2,1)}          Sym, Tranzit          chybí (3,3), takže ne Re
+d) ∅                                    IRe, Sym, Asym, AntiSym, Tranzit</pre>
+<div class="box trap"><b>Prázdná relace splní všechno, co začíná „ke každé dvojici…“.</b> Žádná dvojice tam není, takže podmínku nikdo neporuší. Reflexivní ale není, protože chybí (1, 1).</div>
+
+<h2>4. Funkce</h2>
+<p><b>Funkce</b> f z A do B je relace, kde každý prvek z A má <b>nejvýš jeden</b> obraz (je „zprava jednoznačná“). Když má každý prvek z A obraz právě jeden, je funkce <b>totální</b>. Když některý obraz nemá, je <b>parciální</b>.</p>
+<ul>
+<li><b>Injekce</b> (prostá): různé prvky jdou na různé obrazy. Žádné b není trefené dvakrát.</li>
+<li><b>Surjekce</b> (na): každé b z B je obrazem něčeho.</li>
+<li><b>Bijekce</b>: injekce a surjekce zároveň.</li>
+</ul>
+<p>Cvičení 5, příklad 6, A = {a1, …, a4}, B = {b1, b2, b3}, C = {c1, c2, c3}:</p>
+<pre class="res">a) {(a1,b3), (a2,b2), (a1,b1)} ⊆ A × B      ne, a1 má dva obrazy
+b) {(b1,a4), (b2,a4), (b3,a4)} ⊆ B × A      ano, není surjektivní
+c) {(a1,c2), (a2,c3), (a3,c1)} ⊆ A × C      ano, surjekce (trefí c1, c2, c3)
+d) {(c2,a1), (c3,a2), (c1,a3)} ⊆ C × A      ano, injekce (a4 nikdo netrefí)
+e) {(b1,c3), (b2,c2), (b3,c1)} ⊆ B × C      ano, bijekce
+g) {(x, y) ∈ ℕ × ℕ, y = x²}                  ano, injekce
+i) {(x, y) ∈ ℤ × ℤ, y = x²}                  ano (−1 i 1 jdou na 1, není injekce)
+j) {(x, y) ∈ ℤ × ℤ, x = y²}                  ne, x = 4 má y = 2 i y = −2</pre>
+
+<h2>Zkus sám (cvičení 5)</h2>
+<p class="zad"><span class="t">a) Platí?</span><span class="f">a ∈ {{a}, {a, {a}}}</span></p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Neplatí.</b> Prvky jsou {a} a {a, {a}}. Samotné a mezi nimi není.</p>
+</details>
+<p class="zad"><span class="t">b) Platí?</span><span class="f">{∅} ∈ {{∅}}</span></p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Platí.</b> Množina {{∅}} má jediný prvek, a to je právě {∅}.</p>
+</details>
+<p class="zad"><span class="t">c) Platí?</span><span class="f">{a, {a}} ∩ P({a, {a}}) = ∅</span></p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Neplatí.</b> P({a, {a}}) = {∅, {a}, {{a}}, {a, {a}}}. Prvek {a} je v obou množinách, průnik je {{a}}.</p>
+</details>
+<p class="zad"><span class="t">d) Urči prvky:</span><span class="f">{a, {a}} ∪ {a, {b}, c}</span>, <span class="f">∩</span> a <span class="f">\</span></p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">∪ : {a, {a}, {b}, c}
+∩ : {a}
+\ : {{a}}</pre>
+</details>
+<p class="zad"><span class="t">e) Doplněk A vzhledem k B:</span>A = {a, b, {c}}, B = {a, b, {c}, {a, b}}</p>
+<details class="recall"><summary>Řešení</summary>
+<p>B \ A = <b>{{a, b}}</b>. Jediný prvek B, který v A není, je {a, b}.</p>
+</details>
+<p class="zad"><span class="t">f) Zapiš formálně:</span>množina přirozených čísel, která celočíselně dělí 42</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">{x ∈ ℕ; 42 mod x = 0} = {1, 2, 3, 6, 7, 14, 21, 42}</pre>
+</details>
+<p class="zad"><span class="t">g) Vlastnosti relace</span>R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)} na {1, 2, 3}</p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Re, AntiSym.</b> Není Sym ((1,2) bez (2,1)), není Tranzit ((1,2), (2,3), ale chybí (1,3)), není IRe ani Asym (je tam (1,1)).</p>
+</details>
+<p class="zad"><span class="t">h) Dokaž:</span><span class="f">A ⊆ (A ∪ B)</span></p>
+<details class="recall"><summary>Řešení</summary>
+<p>Vezmu libovolné x ∈ A. Sjednocení obsahuje všechno, co je v A nebo v B, takže x ∈ A ∪ B. Každý prvek A je tedy v A ∪ B, a to je přesně A ⊆ (A ∪ B).</p>
+</details>
+
+<h2>Procvič</h2>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> zadání a řešení cvičení 5 (zkratky Re, IRe, Sym, Asym, AntiSym, Tranzit jsou odtud) a přednáška Teorie množin, relace, funkce.</p>
+<p><b>Další:</b> <a href="0008-formalizace.html">Formalizace vět v PL1 (cvičení 6)</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=5"></script>
+<script>
+Quiz.mount("q",[
+ {q:"Kolik prvků má <span class='f'>{a, {a}, {a, b}}</span>?",
+  a:["dva prvky","tři prvky","čtyři prvky"], ok:1,
+  why:"a, {a} a {a, b}. Vnitřní množina je jeden prvek."},
+ {q:"Kolik prvků má potenční množina množiny se 4 prvky?",
+  a:["osm prvků","šestnáct prvků","čtyři prvky"], ok:1,
+  why:"2⁴ = 16, včetně ∅ a celé množiny."},
+ {q:"A = {1, {2}}. Co platí?",
+  a:["<span class='f'>{2} ∈ A</span>","<span class='f'>{2} ⊆ A</span>","<span class='f'>2 ∈ A</span>"], ok:0,
+  why:"{2} je jeden z prvků. Podmnožina by vyžadovala, aby 2 bylo prvkem A, a to není."},
+ {q:"Relace {(1,1), (2,2), (1,2), (2,1)} na {1, 2, 3} je:",
+  a:["Re, Sym","Sym, Tranzit","Re, AntiSym"], ok:1,
+  why:"Chybí (3,3), takže není Re. Dvojice jsou oběma směry (Sym) a tranzitivita sedí."},
+ {q:"Relace je funkce, když:",
+  a:["každý obraz má jeden vzor","každý prvek má nejvýš jeden obraz","každý prvek má aspoň dva obrazy"], ok:1,
+  why:"Funkce je zprava jednoznačná: jeden vstup, nejvýš jeden výstup."},
+ {q:"Funkce trefí každý prvek cílové množiny. Je to:",
+  a:["surjekce","injekce","nic z toho"], ok:0,
+  why:"Surjekce = zobrazení NA. Injekce = prosté (žádný obraz dvakrát)."},
+ {q:"Prázdná relace na {1, 2} je:",
+  a:["reflexivní","symetrická","nemá vlastnosti"], ok:1,
+  why:"Žádná dvojice není, takže symetrii nic neporuší. Reflexivní není, chybí (1,1)."}
+]);
+</script>
+</body>
+</html>

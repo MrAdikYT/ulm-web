@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekvivalentní úpravy, UDNF a UKNF</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.res{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.7;overflow-x:auto;margin:8px 0}
+.zad{font-size:1.08rem;margin:18px 0 4px}
+.zad .t{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+table.tt{border-collapse:collapse;font-family:var(--mono);margin:8px 0}
+table.tt th,table.tt td{border:1px solid var(--line);padding:3px 9px;text-align:center}
+table.tt tr.y td{background:var(--ok-soft)}
+table.tt tr.n td{background:var(--bad-soft)}
+.wrap{overflow-x:auto}
+.us{font-style:italic;line-height:1.6;margin:6px 0}
+.us hr{border:0;border-top:1px solid var(--ink);width:min(320px,80%);margin:3px 0}
+@media(max-width:600px){pre.res{white-space:pre-wrap;font-size:.86rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/ulm-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Rozcestník</a> · <a href="0015-semanticky-spor.html">Sémantický spor a negace</a></nav>
+<header class="lesson">
+<div class="kicker">ULM · cvičení 3 · výroková logika</div>
+<h1>Ekvivalentní úpravy, UDNF a UKNF</h1>
+<p class="lede">Asi 20 minut. Úpravy podle 12 pravidel a dvě normální formy z tabulky i úpravami.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> upravit formuli na T nebo F a sestavit UDNF a UKNF z tabulky.</p>
+
+<h2>1. Ekvivalentní úprava</h2>
+<p>Dvě formule jsou <b>ekvivalentní</b> (⇔), když mají stejnou tabulku. Ekvivalentní úprava přepíše formuli na jinou se stejnou tabulkou, tedy nic nezkazí. Na cvičení se používá těchto 12 pravidel a u každého kroku se píše jeho číslo:</p>
+<pre class="res"> 1.  (p ⊃ q) ⇔ (¬p ∨ q)
+ 2.  p ∧ (q ∨ r) ⇔ (p ∧ q) ∨ (p ∧ r)
+ 3.  p ∨ (q ∧ r) ⇔ (p ∨ q) ∧ (p ∨ r)
+ 4.  p ∨ ¬p ⇔ T
+ 5.  p ∧ ¬p ⇔ F
+ 6.  T ∧ p ⇔ p
+ 7.  p ∨ p ⇔ p,   p ∧ p ⇔ p
+ 8.  F ∧ p ⇔ F
+ 9.  F ∨ p ⇔ p
+10.  T ∨ p ⇔ T
+11.  p ∧ q ⇔ q ∧ p,   p ∨ q ⇔ q ∨ p
+12.  ¬¬p ⇔ p
+     + De Morgan: ¬(p ∧ q) ⇔ ¬p ∨ ¬q,  ¬(p ∨ q) ⇔ ¬p ∧ ¬q</pre>
+<p>T je „vždy pravda“ (tautologie), F je „vždy nepravda“ (kontradikce). Když formuli upravíš na T, je to tautologie. Na F kontradikce.</p>
+
+<h2>2. Ukázka: je to tautologie?</h2>
+<p>Cvičení 3, 1a: <span class="f">[(p ⊃ q) ∧ p] ⊃ q</span></p>
+<pre class="res">[(p ⊃ q) ∧ p] ⊃ q
+⇔ [(¬p ∨ q) ∧ p] ⊃ q            1.
+⇔ [(¬p ∧ p) ∨ (q ∧ p)] ⊃ q      2.
+⇔ [F ∨ (q ∧ p)] ⊃ q             5.
+⇔ (q ∧ p) ⊃ q                   9.
+⇔ ¬q ∨ ¬p ∨ q                   1. a De Morgan
+⇔ ¬q ∨ q ∨ ¬p                   11.
+⇔ T ∨ ¬p                        4.
+⇔ T                             10.</pre>
+<p>Vyšlo T, formule je <b>tautologie</b>. Typický postup: zbav se ⊃ (pravidlo 1), dostaň negace k písmenům (De Morgan), roznásob (2, 3) a hledej p ∨ ¬p nebo p ∧ ¬p.</p>
+
+<h2>3. UDNF a UKNF: co to je</h2>
+<ul>
+<li><b>Literál</b> je písmeno nebo písmeno s negací: p, ¬q.</li>
+<li><b>Úplná elementární konjunkce (ÚEK)</b>: literály spojené ∧, každé písmeno přesně jednou. Pro p, q třeba <span class="f">¬p ∧ q</span>.</li>
+<li><b>Úplná elementární disjunkce (ÚED)</b>: totéž se ∨. Třeba <span class="f">p ∨ ¬q</span>.</li>
+<li><b>UDNF</b> (úplná disjunktivní normální forma): ÚEK spojené ∨.</li>
+<li><b>UKNF</b> (úplná konjunktivní normální forma): ÚED spojené ∧.</li>
+</ul>
+
+<h2>4. UDNF a UKNF z tabulky</h2>
+<p>Ke každému řádku tabulky napiš ÚEK, nebo ÚED:</p>
+<ul>
+<li><b>Řádek s F = 1 → ÚEK do UDNF.</b> Písmeno s 1 opiš, písmeno s 0 dej s ¬. (ÚEK pak vyjde 1 právě v tomhle řádku.)</li>
+<li><b>Řádek s F = 0 → ÚED do UKNF.</b> Naopak: písmeno s 0 opiš, písmeno s 1 dej s ¬. (ÚED pak vyjde 0 právě v tomhle řádku.)</li>
+</ul>
+<p>Cvičení 3, 2a: <span class="f">p ≡ ¬q</span></p>
+<table class="tt"><tr><th>p</th><th>q</th><th>¬q</th><th>p ≡ ¬q</th><th>ÚEK</th><th>ÚED</th></tr>
+<tr class="n"><td>0</td><td>0</td><td>1</td><td>0</td><td></td><td>p ∨ q</td></tr>
+<tr class="y"><td>0</td><td>1</td><td>0</td><td>1</td><td>¬p ∧ q</td><td></td></tr>
+<tr class="y"><td>1</td><td>0</td><td>1</td><td>1</td><td>p ∧ ¬q</td><td></td></tr>
+<tr class="n"><td>1</td><td>1</td><td>0</td><td>0</td><td></td><td>¬p ∨ ¬q</td></tr></table>
+<pre class="res">UKNF: (p ∨ q) ∧ (¬p ∨ ¬q)
+UDNF: (¬p ∧ q) ∨ (p ∧ ¬q)</pre>
+<div class="box trap"><b>Tautologie nemá UKNF</b> (nemá žádný řádek s 0). <b>Kontradikce nemá UDNF</b> (nemá žádný řádek s 1). Na písemku to napiš přesně takhle: „UKNF dané formule neexistuje, neboť formule je tautologie.“</div>
+
+<h2>5. UDNF a UKNF úpravami</h2>
+<p>Stejný příklad bez tabulky. Ekvivalenci rozepiš na dvě implikace a ty na ∨:</p>
+<pre class="res">p ≡ ¬q
+⇔ (p ⊃ ¬q) ∧ (¬q ⊃ p)
+⇔ (¬p ∨ ¬q) ∧ (q ∨ p)                               ← už je to UKNF
+⇔ (¬q ∧ (q ∨ p)) ∨ (¬p ∧ (q ∨ p))                   2.
+⇔ (¬q ∧ q) ∨ (¬q ∧ p) ∨ (¬p ∧ p) ∨ (¬p ∧ q)        2.
+⇔ (¬q ∧ p) ∨ (¬p ∧ q)                               5., 9.   ← UDNF</pre>
+<p>Když v některé závorce chybí písmeno, doplníš ho trikem <span class="f">A ⇔ A ∧ (r ∨ ¬r)</span> (pro UDNF), nebo <span class="f">A ⇔ A ∨ (r ∧ ¬r)</span> (pro UKNF) a roznásobíš.</p>
+
+<h2>Zkus sám (cvičení 3)</h2>
+<p class="zad"><span class="t">a) Úpravami: tautologie, splnitelná, nebo kontradikce?</span><span class="f">[(p ⊃ q) ∧ ¬q] ⊃ ¬p</span></p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">⇔ [(¬p ∨ q) ∧ ¬q] ⊃ ¬p             1.
+⇔ [(¬p ∧ ¬q) ∨ (q ∧ ¬q)] ⊃ ¬p      2.
+⇔ [(¬p ∧ ¬q) ∨ F] ⊃ ¬p             5.
+⇔ (¬p ∧ ¬q) ⊃ ¬p                   9.
+⇔ ¬(¬p ∧ ¬q) ∨ ¬p                  1.
+⇔ (p ∨ q) ∨ ¬p                     De Morgan, 12.
+⇔ T ∨ q ⇔ T                        4., 10.</pre><p><b>Tautologie.</b></p>
+</details>
+<p class="zad"><span class="t">b) Úpravami:</span><span class="f">(p ∨ q) ∧ (p ⊃ ¬q)</span></p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">⇔ (p ∨ q) ∧ (¬p ∨ ¬q)                                1.
+⇔ (¬p ∧ p) ∨ (¬q ∧ p) ∨ (¬p ∧ q) ∨ (¬q ∧ q)          2.
+⇔ (¬q ∧ p) ∨ (¬p ∧ q)                                 5., 9.</pre><p><b>Splnitelná</b> (je 1, když p a q mají různé hodnoty).</p>
+</details>
+<p class="zad"><span class="t">c) Úpravami:</span><span class="f">(p ⊃ q) ≡ (p ∧ ¬q)</span></p>
+<details class="recall"><summary>Řešení</summary>
+<p>p ∧ ¬q je přesně ¬(p ⊃ q). Formule má tvar A ≡ ¬A:</p>
+<pre class="res">⇔ [¬(p ⊃ q) ∨ (p ∧ ¬q)] ∧ [¬(p ∧ ¬q) ∨ (p ⊃ q)]
+⇔ [(p ∧ ¬q) ∨ (p ∧ ¬q)] ∧ [(¬p ∨ q) ∨ (¬p ∨ q)]
+⇔ (p ∧ ¬q) ∧ (¬p ∨ q)                               7.
+⇔ ¬(p ⊃ q) ∧ (p ⊃ q)  ⇔  F                           5.</pre><p><b>Kontradikce.</b></p>
+</details>
+<p class="zad"><span class="t">d) UDNF a UKNF tabulkou:</span><span class="f">[(p ⊃ q) ∧ p] ∨ q</span></p>
+<details class="recall"><summary>Řešení</summary>
+<table class="tt"><tr><th>p</th><th>q</th><th>p ⊃ q</th><th>A ∧ p</th><th>B ∨ q</th><th>ÚEK</th><th>ÚED</th></tr>
+<tr class="n"><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td></td><td>p ∨ q</td></tr>
+<tr class="y"><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>¬p ∧ q</td><td></td></tr>
+<tr class="n"><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td><td>¬p ∨ q</td></tr>
+<tr class="y"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>p ∧ q</td><td></td></tr></table>
+<pre class="res">UKNF: (p ∨ q) ∧ (¬p ∨ q)
+UDNF: (¬p ∧ q) ∨ (p ∧ q)</pre>
+</details>
+<p class="zad"><span class="t">e) UDNF a UKNF:</span><span class="f">(p ∧ (p ⊃ q)) ⊃ ((¬p ∨ q) ∧ (q ∨ p))</span></p>
+<details class="recall"><summary>Řešení</summary>
+<p>V tabulce vyjde ve všech 4 řádcích 1, formule je tautologie.</p>
+<pre class="res">UDNF: (¬p ∧ ¬q) ∨ (¬p ∧ q) ∨ (p ∧ ¬q) ∨ (p ∧ q)
+UKNF: neexistuje, neboť formule je tautologie.</pre>
+</details>
+<p class="zad"><span class="t">f) UDNF a UKNF:</span><span class="f">((p ⊃ q) ∧ (¬r ⊃ ¬q)) ∧ ¬r ∧ p</span></p>
+<details class="recall"><summary>Řešení</summary>
+<p>p = 1 dá q = 1, ¬r = 1 dá ¬q = 1, tedy q = 0. Formule je vždy 0, kontradikce.</p>
+<pre class="res">UDNF: neexistuje, neboť formule je kontradikce.
+UKNF: všech 8 ÚED:
+(p ∨ q ∨ r) ∧ (p ∨ q ∨ ¬r) ∧ (p ∨ ¬q ∨ r) ∧ (p ∨ ¬q ∨ ¬r)
+∧ (¬p ∨ q ∨ r) ∧ (¬p ∨ q ∨ ¬r) ∧ (¬p ∨ ¬q ∨ r) ∧ (¬p ∨ ¬q ∨ ¬r)</pre>
+</details>
+<p class="zad"><span class="t">g) UDNF a UKNF:</span><span class="f">[(p ⊃ r) ∧ (¬q ∨ p)] ∨ r</span></p>
+<details class="recall"><summary>Řešení</summary>
+<table class="tt"><tr><th>p</th><th>q</th><th>r</th><th>F</th><th>ÚEK</th><th>ÚED</th></tr>
+<tr class="y"><td>0</td><td>0</td><td>0</td><td>1</td><td>¬p ∧ ¬q ∧ ¬r</td><td></td></tr>
+<tr class="y"><td>0</td><td>0</td><td>1</td><td>1</td><td>¬p ∧ ¬q ∧ r</td><td></td></tr>
+<tr class="n"><td>0</td><td>1</td><td>0</td><td>0</td><td></td><td>p ∨ ¬q ∨ r</td></tr>
+<tr class="y"><td>0</td><td>1</td><td>1</td><td>1</td><td>¬p ∧ q ∧ r</td><td></td></tr>
+<tr class="n"><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td>¬p ∨ q ∨ r</td></tr>
+<tr class="y"><td>1</td><td>0</td><td>1</td><td>1</td><td>p ∧ ¬q ∧ r</td><td></td></tr>
+<tr class="n"><td>1</td><td>1</td><td>0</td><td>0</td><td></td><td>¬p ∨ ¬q ∨ r</td></tr>
+<tr class="y"><td>1</td><td>1</td><td>1</td><td>1</td><td>p ∧ q ∧ r</td><td></td></tr></table>
+<pre class="res">UKNF: (p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ r) ∧ (¬p ∨ ¬q ∨ r)
+UDNF: (¬p ∧ ¬q ∧ ¬r) ∨ (¬p ∧ ¬q ∧ r) ∨ (¬p ∧ q ∧ r) ∨ (p ∧ ¬q ∧ r) ∨ (p ∧ q ∧ r)</pre>
+</details>
+
+<h2>Procvič</h2>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> zadání a řešení cvičení 3 (12 pravidel a sloupce ÚEK / ÚED v tabulce jsou odtud) a přednáška VL – ekvivalentní úpravy (normální formy).</p>
+<p><b>Další:</b> <a href="0017-rezoluce-vl.html">Rezoluce ve výrokové logice</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=5"></script>
+<script>
+Quiz.mount("q",[
+ {q:"Řádek tabulky p = 1, q = 0 má F = 1. Co z něj napíšeš do UDNF?",
+  a:["<span class='f'>¬p ∧ q</span>","<span class='f'>p ∧ ¬q</span>","<span class='f'>¬p ∨ q</span>"], ok:1,
+  why:"UDNF bere řádky s 1. Písmeno s 1 opíšeš, s 0 dáš ¬, spojíš ∧."},
+ {q:"Řádek p = 1, q = 0 má F = 0. Co z něj napíšeš do UKNF?",
+  a:["<span class='f'>¬p ∨ q</span>","<span class='f'>p ∨ ¬q</span>","<span class='f'>p ∧ ¬q</span>"], ok:0,
+  why:"UKNF bere řádky s 0 a obráceně: písmeno s 1 dostane ¬, s 0 zůstane, spojíš ∨."},
+ {q:"Formule je tautologie. Její UKNF:",
+  a:["má všechny ÚED","je jedna ÚED","neexistuje"], ok:2,
+  why:"UKNF se skládá z řádků s 0. Tautologie žádný takový nemá."},
+ {q:"Formule je kontradikce. Co platí?",
+  a:["nemá UDNF","nemá UKNF","nemá žádnou"], ok:0,
+  why:"UDNF se skládá z řádků s 1, kontradikce žádný nemá. UKNF má, a to všechny ÚED."},
+ {q:"<span class='f'>F ∨ p</span> se zjednoduší na:",
+  a:["<span class='f'>F</span>","<span class='f'>p</span>","<span class='f'>T</span>"], ok:1,
+  why:"Pravidlo 9. Nepravda v disjunkci nic nemění."},
+ {q:"Formule <span class='f'>(p ∨ q) ∧ (¬p ∨ q)</span> je:",
+  a:["v UKNF","v UDNF","v obou tvarech"], ok:0,
+  why:"Závorky jsou disjunkce (ÚED), venku je ∧, každé písmeno je v závorce jednou."},
+ {q:"Kterým pravidlem z <span class='f'>p ∧ ¬p</span> vznikne F?",
+  a:["pravidlo 4","pravidlo 5","pravidlo 9"], ok:1,
+  why:"5. p ∧ ¬p ⇔ F. Pravidlo 4 je p ∨ ¬p ⇔ T."}
+]);
+</script>
+</body>
+</html>

@@ -41,7 +41,9 @@ table.tt tr.y td{background:var(--ok-soft)}
 
 <p class="zad"><span class="t">1. Sémantický spor (cv2)</span>Rozhodněte sémantickým sporem, zda je formule tautologie: <span class="f">[(p ⊃ q) ∧ (q ⊃ r)] ⊃ (p ⊃ r)</span></p>
 <details class="recall"><summary>Řešení</summary>
-<p>Předpokládám, že formule tautologie není, tedy že je někdy nepravdivá:</p>
+<p>Předpokládám, že formule tautologie není, tedy že je někdy nepravdivá. Pod formulí:</p>
+<div id="sa1"></div>
+<p>Totéž slovy, řádek po řádku:</p>
 <pre class="res">1. [(p ⊃ q) ∧ (q ⊃ r)] ⊃ (p ⊃ r)  = 0
 2. (p ⊃ q) ∧ (q ⊃ r) = 1,  p ⊃ r = 0     implikace je 0 jen jako 1 ⊃ 0
 3. p = 1,  r = 0                          z p ⊃ r = 0
@@ -53,18 +55,18 @@ table.tt tr.y td{background:var(--ok-soft)}
 <p class="zad"><span class="t">2. Normální formy (cv3)</span>Najděte pomocí tabulky UDNF a UKNF formule <span class="f">(p ⊃ q) ∧ (q ⊃ r)</span>. Je formule splnitelná, tautologie, nebo kontradikce?</p>
 <details class="recall"><summary>Řešení</summary>
 <table class="tt"><tr><th>p</th><th>q</th><th>r</th><th>p ⊃ q</th><th>q ⊃ r</th><th>F</th></tr>
-<tr class="y"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
-<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
-<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
-<tr class="y"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr class="y"><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
 <tr class="y"><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-<tr class="y"><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr></table>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr class="y"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr class="y"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>
 <p><b>UDNF</b> z řádků s F = 1. Proměnná s 1 zůstane, s 0 dostane ¬, spojené ∧:</p>
-<pre class="res">(p ∧ q ∧ r) ∨ (¬p ∧ q ∧ r) ∨ (¬p ∧ ¬q ∧ r) ∨ (¬p ∧ ¬q ∧ ¬r)</pre>
+<pre class="res">(¬p ∧ ¬q ∧ ¬r) ∨ (¬p ∧ ¬q ∧ r) ∨ (¬p ∧ q ∧ r) ∨ (p ∧ q ∧ r)</pre>
 <p><b>UKNF</b> z řádků s F = 0, naopak: proměnná s 1 dostane ¬, s 0 zůstane, spojené ∨:</p>
-<pre class="res">(¬p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ ¬r) ∧ (¬p ∨ q ∨ r) ∧ (p ∨ ¬q ∨ r)</pre>
+<pre class="res">(p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ r) ∧ (¬p ∨ q ∨ ¬r) ∧ (¬p ∨ ¬q ∨ r)</pre>
 <p>Ve sloupci F jsou jedničky i nuly, formule je <b>splnitelná</b>, není tautologie ani kontradikce.</p></details>
 
 <p class="zad"><span class="t">3. Rezoluce ve výrokové logice (cv4)</span>Ověřte rezolucí: Jestliže prší, je silnice mokrá. Jestliže je silnice mokrá, jezdím pomalu. Nejezdím pomalu. ⟶ Neprší.</p>
@@ -91,7 +93,8 @@ P1: p ⊃ m      P2: m ⊃ j      P3: ¬j      Z: ¬p      ¬Z: p
 b) reflexivní      ANO   (1,1), (2,2), (3,3) tam jsou
    symetrická      NE    (1,2) tam je, (2,1) ne
    antisymetrická  ANO   žádná dvojice tam není oběma směry
-   tranzitivní     NE    (1,2) a (2,3) tam jsou, (1,3) chybí</pre></details>
+   tranzitivní     NE    (1,2) a (2,3) tam jsou, (1,3) chybí
+   zkráceně jako na cvičení: Re, AntiSym</pre></details>
 
 <p class="zad"><span class="t">5. Formalizace a negace (cv6)</span>Formalizujte v PL1 a formálně i slovně negujte:<br>a) Všichni studenti jsou pilní.<br>b) Někdo zná všechny.<br>c) Každý student má rád nějakého učitele.</p>
 <details class="recall"><summary>Řešení</summary>
@@ -151,21 +154,22 @@ P1: p ⊃ d      P2: d      Z: p
 Předpokládám, že úsudek neplatí: předpoklady 1, závěr 0.
 1. p ⊃ d = 1,  d = 1,  p = 0
 2. p ⊃ d = 0 ⊃ 1 = 1      sedí, spor nevznikl</pre>
+<div id="sb1"></div>
 <p>Spor nevyšel, úsudek je <b>neplatný</b>. Protipříklad: p = 0, d = 1. Neprší, a deštník si přesto beru.</p></details>
 
 <p class="zad"><span class="t">2. Normální formy (cv3)</span>Najděte pomocí tabulky UDNF a UKNF formule <span class="f">(p ∨ q) ⊃ r</span>.</p>
 <details class="recall"><summary>Řešení</summary>
 <table class="tt"><tr><th>p</th><th>q</th><th>r</th><th>p ∨ q</th><th>F</th></tr>
-<tr class="y"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
-<tr class="y"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
-<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
-<tr class="y"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr class="y"><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
 <tr class="y"><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
-<tr class="y"><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table>
-<pre class="res">UDNF: (p ∧ q ∧ r) ∨ (p ∧ ¬q ∧ r) ∨ (¬p ∧ q ∧ r) ∨ (¬p ∧ ¬q ∧ r) ∨ (¬p ∧ ¬q ∧ ¬r)
-UKNF: (¬p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ r) ∧ (p ∨ ¬q ∨ r)</pre>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr class="y"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr class="y"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr class="y"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>
+<pre class="res">UDNF: (¬p ∧ ¬q ∧ ¬r) ∨ (¬p ∧ ¬q ∧ r) ∨ (¬p ∧ q ∧ r) ∨ (p ∧ ¬q ∧ r) ∨ (p ∧ q ∧ r)
+UKNF: (p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ r) ∧ (¬p ∨ ¬q ∨ r)</pre>
 <p>UKNF má méně závorek, protože nul je méně. Formule je splnitelná.</p></details>
 
 <p class="zad"><span class="t">3. Rezoluce ve výrokové logice (cv4)</span>Ověřte rezolucí: Studuji nebo pracuji. Jestliže pracuji, mám peníze. Nemám peníze. ⟶ Studuji.</p>
@@ -191,7 +195,8 @@ UKNF: (¬p ∨ ¬q ∨ r) ∧ (¬p ∨ q ∨ r) ∧ (p ∨ ¬q ∨ r)</pre>
 b) reflexivní      NE    chybí (3,3)
    symetrická      ANO   (1,2) i (2,1)
    antisymetrická  NE    (1,2) i (2,1) a 1 ≠ 2
-   tranzitivní     ANO   (1,2),(2,1) → (1,1) je tam; (2,1),(1,2) → (2,2) je tam</pre></details>
+   tranzitivní     ANO   (1,2),(2,1) → (1,1) je tam; (2,1),(1,2) → (2,2) je tam
+   zkráceně jako na cvičení: Sym, Tranzit</pre></details>
 
 <p class="zad"><span class="t">5. Formalizace a negace (cv6)</span>Formalizujte a formálně i slovně negujte:<br>a) Žádný politik není upřímný.<br>b) Každý má někoho rád.<br>c) Jen studenti mají slevu.</p>
 <details class="recall"><summary>Řešení</summary>
@@ -238,6 +243,11 @@ b) x proti g(y)        → x/g(y)
 
 <p class="side">Další: <a href="0011-priklady-s-resenim.html">Příklady s řešením</a> · <a href="0009-dalsi-testy.html">Cvičné testy</a> · <a href="../reference/teorie-pojmy.html">Teorie a pojmy</a></p>
 </main>
+<script src="../assets/strom.js?v=1"></script>
+<script>
+Strom.draw("sa1",['⊃',0,['∧',1,['⊃',1,['p',1],['q',1]],['⊃','1!',['q',1],['r',0]]],['⊃',0,['p',1],['r',0]]],{caption:"Z pravé části p = 1, r = 0. Z p ⊃ q = 1 a p = 1 je q = 1. Pak q ⊃ r = 1 ⊃ 0 = 0, ale má být 1 → <b>spor</b>."});
+Strom.draw("sb1",[['⊃',1,['p',0],['d',1]],['d',1],['p',0]],{usudek:true,caption:"p = 0, d = 1: 0 ⊃ 1 = 1, všechno sedí. Spor nevyšel."});
+</script>
 <script src="../assets/venn.js?v=5"></script>
 <script>
 Venn.draw("va6",{labels:["P","K","S"],shade:["A","AC"],x:["ABC"],hi:["BC","ABC"],caption:"Šedě P mimo K. × v P ∩ K ∩ S. Závěr S ∩ K (tečky) má × → <b>platný</b>."});

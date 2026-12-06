@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Úsudky: kdy je úsudek platný</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.res{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.7;overflow-x:auto;margin:8px 0}
+.zad{font-size:1.08rem;margin:18px 0 4px}
+.zad .t{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+table.tt{border-collapse:collapse;font-family:var(--mono);margin:8px 0}
+table.tt th,table.tt td{border:1px solid var(--line);padding:3px 9px;text-align:center}
+table.tt tr.y td{background:var(--ok-soft)}
+table.tt tr.n td{background:var(--bad-soft)}
+.wrap{overflow-x:auto}
+.us{font-style:italic;line-height:1.6;margin:6px 0}
+.us hr{border:0;border-top:1px solid var(--ink);width:min(320px,80%);margin:3px 0}
+@media(max-width:600px){pre.res{white-space:pre-wrap;font-size:.86rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/ulm-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Rozcestník</a></nav>
+<header class="lesson">
+<div class="kicker">ULM · cvičení 0 · úvod</div>
+<h1>Úsudky: kdy je úsudek platný</h1>
+<p class="lede">Asi 10 minut. Základ všeho dalšího: co znamená, že něco „logicky plyne“.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> rozhodnout, jestli je úsudek platný, a u neplatného najít protipříklad.</p>
+
+<h2>1. Co je úsudek</h2>
+<p>Úsudek je pár vět nad čarou a jedna věta pod čarou. Věty nad čarou jsou <b>předpoklady</b> (premisy), věta pod čarou je <b>závěr</b>.</p>
+<div class="us">Pokud budu hodný, dostanu iPhone.<br>Budu hodný.<hr>Dostanu iPhone.</div>
+<p>Otázka vždycky zní: <b>plyne závěr z předpokladů?</b> Neptáme se, jestli je závěr pravda ve skutečném světě.</p>
+
+<h2>2. Kdy je úsudek platný</h2>
+<div class="box rule"><b>Platný úsudek:</b> nemůže nastat situace, kdy jsou všechny předpoklady pravdivé a závěr nepravdivý.<br>
+Zapisuje se <span class="f">P1, …, Pn ⊨ Z</span> a čte se „Z logicky vyplývá z P1, …, Pn“.</div>
+<p>Jak to poznat: zkus si vymyslet situaci, kde předpoklady platí a závěr ne. Takové situaci se říká <b>protipříklad</b>.</p>
+<ul>
+<li>Protipříklad <b>existuje</b>: úsudek je <b>neplatný</b>.</li>
+<li>Protipříklad <b>nejde</b> vymyslet, protože by si odporoval: úsudek je <b>platný</b>.</li>
+</ul>
+<div class="us">Všechny žáby jsou modré.<br>Tento kůň je modrý.<hr>Tento kůň je žába.</div>
+<p>Neplatný. Protipříklad: kůň je modrý a žába to není. Předpoklady pak platí, ale závěr ne. První věta říká jen, že žáby patří mezi modré věci, ne že všechno modré je žába.</p>
+
+<h2>3. Platnost a pravdivost jsou dvě různé věci</h2>
+<p>Platný úsudek může mít nepravdivý závěr. Pak je ale nepravdivý aspoň jeden předpoklad:</p>
+<div class="us">Všechna prvočísla jsou lichá.<br>2 není liché číslo.<hr>2 není prvočíslo.</div>
+<p>Úsudek je platný (má správnou formu), závěr je nepravda. Chyba je v prvním předpokladu.</p>
+<p>A naopak: neplatný úsudek může mít pravdivý závěr. „Žádné prvočíslo není dělitelné šesti. Osm není prvočíslo. ⟶ Osm není dělitelné šesti.“ Závěr je pravda, ale z předpokladů neplyne.</p>
+
+<h2>4. Tři pasti z cvičení</h2>
+<div class="box trap"><b>„nebo“ není vylučovací.</b> „Nesvítí slunce nebo nosím brýle. Nesvítí slunce. ⟶ Nenosím brýle.“ je <b>neplatný</b>. Platit můžou obě části naráz: je zataženo a brýle stejně nosím.</div>
+<div class="box trap"><b>„Buď…, anebo“ vylučovací je.</b> Platí právě jedna možnost (XOR). Proto „Buď budu hrát fotbal, nebo na klavír. Nebudu hrát na klavír. ⟶ Budu hrát fotbal.“ je platný.</div>
+<div class="box trap"><b>Ze sporných předpokladů plyne cokoliv.</b> „Sleduji fotbal a piji pivo. Nepiji pivo. ⟶ Venku prší.“ je <b>platný</b>. Předpoklady nemůžou platit naráz, takže situace „předpoklady 1, závěr 0“ nenastane nikdy.</div>
+
+<h2>5. Jaké úsudky v předmětu řešíme</h2>
+<p>Jen <b>deduktivní</b>: závěr plyne <b>nutně</b>. Indukce („doposud bylo v úterý logika, tak bude i dnes“) a abdukce (hledání příčiny) nutně platné nejsou, ty v ULM nepočítáme.</p>
+<p>Úsudky s „všichni, někteří, žádný“ se řeší Vennovými diagramy (cvičení 7), úsudky se spojkami „a, nebo, jestliže“ výrokovou logikou (cvičení 1 až 4).</p>
+
+<h2>Zkus sám (cvičení 0)</h2>
+<p>Rozhodni platný / neplatný a zdůvodni jednou větou.</p>
+<p class="zad"><span class="t">a)</span><div class="us">Pokud svítí slunce, půjdeme ven.<br>Dneska neprší, ani nesněží.<hr>Půjdeme ven.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Neplatný.</b> Z toho, že neprší, neplyne, že svítí slunce. Chybí předpoklad „svítí slunce“.</p>
+</details>
+<p class="zad"><span class="t">b)</span><div class="us">Jestliže prší, pak jsou mokré chodníky.<br>Chodníky nejsou mokré.<hr>Neprší.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Platný.</b> Kdyby pršelo, chodníky by byly mokré. Nejsou, takže nepršelo.</p>
+</details>
+<p class="zad"><span class="t">c)</span><div class="us">Tento kurz je obtížný, ale dobrý.<br>Tento kurz je užitečný nebo není dobrý.<hr>Tento kurz je užitečný.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Platný.</b> Z první věty je kurz dobrý. Ve druhé větě tedy neplatí „není dobrý“, takže musí platit „je užitečný“.</p>
+</details>
+<p class="zad"><span class="t">d)</span><div class="us">Když bude klavír rozladěný, nebudu na něj hrát a budu jen zpívat.<br>Hraji na klavír.<hr>Klavír není rozladěný.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Platný.</b> Kdyby byl rozladěný, nehrál bych. Hraji, takže rozladěný není.</p>
+</details>
+<p class="zad"><span class="t">e)</span><div class="us">Všichni psi koušou.<br>Alík není pes.<hr>Alík nekouše.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Neplatný.</b> Koušou psi, ale můžou kousat i jiná zvířata. Alík může kousat, i když není pes.</p>
+</details>
+<p class="zad"><span class="t">f)</span><div class="us">Všechny ovce jsou sloni.<br>Někteří sloni jsou čápi.<hr>Všechny ovce jsou čápi.</div></p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Neplatný.</b> Ti sloni, kteří jsou čápi, nemusí být ovce. Ovce můžou ležet ve slonech mimo čápy.</p>
+</details>
+<p class="zad"><span class="t">g)</span>Co vyplývá? Karel pojede autobusem nebo vlakem. Jede-li Karel autobusem nebo svým vozem, pak přijede pozdě a zmešká schůzku. Karel nepřišel pozdě.</p>
+<details class="recall"><summary>Řešení</summary>
+<p>Nepřišel pozdě, takže nejel autobusem ani svým vozem. Z první věty pak <b>jel vlakem</b>.</p>
+</details>
+
+<h2>Procvič</h2>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> zadání a řešení cvičení 0 a úvodní přednáška (definice platného úsudku, vlastnosti úsudků).</p>
+<p><b>Další:</b> <a href="0014-spojky-tabulky.html">Spojky, formalizace, tabulky</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=5"></script>
+<script>
+Quiz.mount("q",[
+ {q:"Úsudek je platný, když:",
+  a:["závěr je pravdivý ve skutečném světě","nejde, aby premisy platily a závěr ne","všechny premisy jsou pravdivé ve skutečnosti"], ok:1,
+  why:"Platnost je o vztahu premis a závěru, ne o skutečném světě."},
+ {q:"Našel jsem situaci, kde premisy platí a závěr ne. Úsudek je:",
+  a:["neplatný","platný","nedá se rozhodnout"], ok:0,
+  why:"To je protipříklad. Jeden stačí, úsudek je neplatný."},
+ {q:"Platný úsudek má nepravdivý závěr. Co z toho plyne?",
+  a:["úsudek je přesto neplatný","aspoň jedna premisa je nepravdivá","všechny premisy jsou pravdivé"], ok:1,
+  why:"Kdyby byly všechny premisy pravdivé, platný úsudek by musel dát pravdivý závěr."},
+ {q:"Premisy si navzájem odporují. Úsudek je:",
+  a:["vždy neplatný","platný jen se správným závěrem","vždy platný"], ok:2,
+  why:"Premisy nikdy nejsou všechny pravdivé, takže protipříklad nenastane. Ze sporu plyne cokoliv."},
+ {q:"„Prší nebo je zima.“ Jak se chová „nebo“ v logice?",
+  a:["můžou platit obě části naráz","platí přesně jedna z částí","neplatí ani jedna z částí"], ok:0,
+  why:"Logické ∨ není vylučovací. Vylučovací je až „buď…, anebo“."},
+ {q:"„Doposud vždy v úterý byla logika, tak bude i dnes.“ Je to:",
+  a:["deduktivně platný úsudek","induktivní, nutně neplatný","sporný úsudek, plyne cokoliv"], ok:1,
+  why:"Zobecnění z minulých případů je indukce. Závěr nutně neplyne."}
+]);
+</script>
+</body>
+</html>
