@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Induktivní definice a důkazy indukcí</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.res{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.7;overflow-x:auto;margin:8px 0}
+.zad{font-size:1.08rem;margin:18px 0 4px}
+.zad .t{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+table.tt{border-collapse:collapse;font-family:var(--mono);margin:8px 0}
+table.tt th,table.tt td{border:1px solid var(--line);padding:3px 9px;text-align:center}
+table.tt tr.y td{background:var(--ok-soft)}
+table.tt tr.n td{background:var(--bad-soft)}
+.wrap{overflow-x:auto}
+.us{font-style:italic;line-height:1.6;margin:6px 0}
+.us hr{border:0;border-top:1px solid var(--ink);width:min(320px,80%);margin:3px 0}
+@media(max-width:600px){pre.res{white-space:pre-wrap;font-size:.86rem}}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/ulm-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Rozcestník</a> · <a href="0005-rezoluce-sporem.html">Rezoluce sporem</a></nav>
+<header class="lesson">
+<div class="kicker">ULM · přednáška 13. 11. · indukce</div>
+<h1>Induktivní definice a důkazy indukcí</h1>
+<p class="lede">Asi 20 minut. Látka z přednášky, ve cvičeních ani vzorových testech nebyla.</p>
+</header>
+<p class="win"><b>Na konci lekce umíš:</b> napsat induktivní definici, poznat nekorektní a dokázat jednoduché tvrzení indukcí.</p>
+
+<h2>1. Induktivní definice</h2>
+<p>Některé věci se nejlíp definují <b>po krocích</b>, ne celé naráz:</p>
+<ul>
+<li><b>Báze</b>: nejmenší případ zadáš přímo, bez odkazu na cokoliv dalšího.</li>
+<li><b>Indukční krok</b>: větší případ zadáš pomocí menších, které už jsou definované.</li>
+</ul>
+<p>Příklad z přednášky: S(n) = 0 + 1 + 2 + … + n, součet čísel od 0 do n.</p>
+<pre class="res">Báze:          S(0) = 0
+Indukční krok: S(n) = S(n − 1) + n      pro n > 0
+
+S(1) = S(0) + 1 = 0 + 1 = 1
+S(2) = S(1) + 2 = 1 + 2 = 3
+S(3) = S(2) + 3 = 3 + 3 = 6
+S(4) = S(3) + 4 = 6 + 4 = 10</pre>
+<p>Často se krok píše o jedno posunutý: <span class="f">S(n + 1) = S(n) + (n + 1)</span> pro n ≥ 0. Znamená to totéž.</p>
+<div class="box rule"><b>Kdy je induktivní definice korektní</b><br>
+1. Existuje báze, která se už na menší případy neodvolává.<br>
+2. Z každého případu se po <b>konečně mnoha</b> krocích dojde k bázi. Nesmí existovat nekonečná řada stále menších případů.</div>
+<div class="box trap"><b>Nekorektní definice (z přednášky):</b><br>
+f : ℤ → ℤ, kde f(x) se počítá z f(x − 1). Na celých číslech jde dolů pořád: −1, −2, −3… a k žádné bázi nedojdeš.<br>
+g : ℝ⁺ → ℝ, kde g(x) se počítá z g(x/2). Půlení kladného čísla nikdy neskončí.</div>
+
+<h2>2. Důkaz indukcí</h2>
+<p>Chceš dokázat, že něco platí <b>pro každé</b> n ∈ ℕ. Tomu tvrzení se říká φ(n).</p>
+<ol>
+<li><b>Báze</b>: dokážeš φ(0).</li>
+<li><b>Indukční krok</b>: pro libovolné n dokážeš „jestliže platí φ(n), pak platí φ(n + 1)“. Předpokladu „platí φ(n)“ se říká <b>indukční předpoklad</b> (hypotéza).</li>
+</ol>
+<p><b>Proč to stačí:</b> funguje to jako domino.</p>
+<pre class="res">φ(0)                  báze
+φ(1)   z φ(0) a φ(0) ⇒ φ(1)
+φ(2)   z φ(1) a φ(1) ⇒ φ(2)
+φ(3)   z φ(2) a φ(2) ⇒ φ(3)
+…      pro každé konkrétní n se tam takhle dojde</pre>
+<p>Báze nemusí být jen n = 0. Někdy je výhodné ověřit přímo víc případů, třeba všechna n ≤ 2.</p>
+
+<h3>Ukázka z přednášky</h3>
+<p>Z tabulky S(0) = 0, S(1) = 1, S(2) = 3, S(3) = 6 to vypadá, že platí <span class="f">S(n) = n·(n + 1) / 2</span>. Dokážeme to:</p>
+<pre class="res">Báze (n = 0):
+  S(0) = 0                   z definice
+  0·(0 + 1) / 2 = 0          sedí
+
+Indukční krok:
+  Vezmu libovolné n a předpokládám S(n) = n·(n + 1) / 2.      ← indukční předpoklad
+  Mám dokázat S(n + 1) = (n + 1)·(n + 2) / 2.
+
+  S(n + 1) = S(n) + (n + 1)                 z definice S
+           = n·(n + 1)/2 + (n + 1)          dosadím předpoklad
+           = [n·(n + 1) + 2·(n + 1)] / 2
+           = (n + 1)·(n + 2) / 2            vytknu (n + 1)    ✓</pre>
+
+<h2>3. Silnější varianta: platí pro všechna menší</h2>
+<p>Někdy nestačí opřít se jen o n − 1. Pak v kroku předpokládáš, že tvrzení platí pro <b>všechna</b> i &lt; n, a dokazuješ ho pro n.</p>
+<h3>Hra se sirkami</h3>
+<p>Na hromádce je n sirek. Hráči se střídají a berou 1, 2 nebo 3. Kdo vezme poslední, vyhrál.</p>
+<ul>
+<li><b>P-pozice</b>: vyhraje hráč, který <b>není</b> na tahu. Pozice 0 je P, kdo je na tahu, už prohrál.</li>
+<li><b>N-pozice</b>: vyhraje hráč, který <b>je</b> na tahu.</li>
+<li>Pozice je N, když se z ní dá táhnout do nějaké P. Je P, když každý tah vede do N.</li>
+</ul>
+<p>Každou pozici určíš z menších, takže tabulku vyplníš zleva:</p>
+<div class="wrap"><table class="tt"><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr><tr><td></td><td>P</td><td>N</td><td>N</td><td>N</td><td>P</td><td>N</td><td>N</td><td>N</td><td>P</td><td>N</td><td>N</td><td>N</td><td>P</td></tr></table></div>
+<p>Hypotéza: P-pozice právě tehdy, když n mod 4 = 0. Dokáže se indukcí: báze jsou malá n, v kroku se předpokládá, že tvrzení platí pro všechna i &lt; n. Z n, které není násobek 4, vezmeš tolik sirek, aby zbyl násobek 4 (P-pozice). Z násobku 4 vede každý tah (−1, −2, −3) na číslo, které násobkem 4 není (N-pozice).</p>
+
+<h3>Strom má n − 1 hran</h3>
+<p>Strom je graf, kde se dá dojít z každého vrcholu do každého a nejsou v něm cykly. Odebráním jedné hrany se rozpadne na dva menší stromy s k a n − k vrcholy. Podle předpokladu mají k − 1 a n − k − 1 hran. Dohromady s odebranou: (k − 1) + (n − k − 1) + 1 = n − 1.</p>
+
+<h2>4. Strukturální indukce</h2>
+<p>Induktivně jde definovat i <b>množinu</b>: báze řekne, které prvky v ní určitě jsou, pravidla kroku řeknou, jak z prvků vyrobit další. Množina je ta <b>nejmenší</b>, která obojí splňuje.</p>
+<p>Příklad z přednášky: začínáš s 1 a v každém kroku buď odečteš 3, nebo umocníš na druhou. Dostaneš se někdy na 2?</p>
+<pre class="res">Báze:  1 ∈ C
+Krok:  když x ∈ C, pak x − 3 ∈ C
+       když x ∈ C, pak x² ∈ C
+
+C0 = {1}
+C1 = {1, −2}
+C2 = {1, −2, −5, 4}
+C3 = {1, −2, −5, 4, −8, 25, 16}         C = C0 ∪ C1 ∪ C2 ∪ …</pre>
+<p><b>Strukturální indukcí</b> dokážeš, že každý prvek C má zbytek 1 po dělení třemi:</p>
+<pre class="res">Báze:  1 mod 3 = 1
+Krok:  když x mod 3 = 1, tak (x − 3) mod 3 = 1        odečtení 3 zbytek nezmění
+       když x mod 3 = 1, tak x = 3k + 1 a
+       x² = 9k² + 6k + 1 = 3·(3k² + 2k) + 1, tedy x² mod 3 = 1</pre>
+<p>Ale 2 mod 3 = 2 ≠ 1, takže na 2 se dostat <b>nejde</b>.</p>
+
+<h3>Seznamy a přirozená čísla</h3>
+<p>Takhle se definují i datové struktury. Seznam je buď prázdný <span class="f">nil</span>, nebo <span class="f">cons(a, ℓ)</span>: prvek a připojený před seznam ℓ. Seznam [3, 8, 5] je <span class="f">cons(3, cons(8, cons(5, nil)))</span>.</p>
+<pre class="res">Length(nil) = 0
+Length(cons(a, ℓ)) = 1 + Length(ℓ)</pre>
+<p>Stejně přirozená čísla: <span class="f">zero</span>, a ke každému x jeho následník <span class="f">succ(x)</span>. 2 = succ(succ(zero)).</p>
+<pre class="res">Plus(x, zero) = x
+Plus(x, succ(y)) = succ(Plus(x, y))
+
+Plus(5, 3) = succ(Plus(5, 2)) = succ(succ(Plus(5, 1)))
+           = succ(succ(succ(Plus(5, 0)))) = succ(succ(succ(5))) = 8</pre>
+
+<h2>5. Hanojské věže</h2>
+<p>Přesunout n disků z kolíku A na B, po jednom, nikdy větší na menší. Postup: přesuň n − 1 disků na C, největší na B, n − 1 disků z C na B. Počet tahů P(n) = 2·P(n − 1) + 1.</p>
+<pre class="res">Tvrzení: P(n) = 2ⁿ − 1
+Báze:  P(0) = 0 = 2⁰ − 1
+Krok:  předpokládám P(n − 1) = 2ⁿ⁻¹ − 1
+       P(n) = 2·P(n − 1) + 1 = 2·(2ⁿ⁻¹ − 1) + 1 = 2ⁿ − 2 + 1 = 2ⁿ − 1   ✓</pre>
+<p>Pro 64 disků a 1 sekundu na tah to je 2⁶⁴ − 1 sekund, asi 585 miliard let.</p>
+
+<h2>Zkus sám</h2>
+<p class="zad"><span class="t">a) Podle definice spočítej:</span>S(0) = 0, S(n) = S(n − 1) + n. Kolik je S(6)?</p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">S(4) = 10, S(5) = 10 + 5 = 15, S(6) = 15 + 6 = 21</pre><p>Kontrola vzorcem: 6·7/2 = 21.</p>
+</details>
+<p class="zad"><span class="t">b) Je definice korektní?</span>h : ℕ → ℕ, h(0) = 1, h(n) = 2·h(n − 1) pro n &gt; 0</p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Ano.</b> Báze existuje a z každého n se po n krocích dojde k h(0). (Vyjde h(n) = 2ⁿ.)</p>
+</details>
+<p class="zad"><span class="t">c) Je definice korektní?</span>k : ℤ → ℤ, k(0) = 0, k(x) = k(x − 1) + 1 pro x ≠ 0</p>
+<details class="recall"><summary>Řešení</summary>
+<p><b>Ne.</b> Pro záporné x jde x − 1 dál od nuly (−1, −2, −3…) a k bázi se nikdy nedojde. Stejný problém jako f : ℤ → ℤ z přednášky.</p>
+</details>
+<p class="zad"><span class="t">d) Dokaž indukcí:</span><span class="f">2⁰ + 2¹ + … + 2ⁿ = 2ⁿ⁺¹ − 1</span></p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">Báze (n = 0):  2⁰ = 1 = 2¹ − 1   ✓
+Krok: předpokládám 2⁰ + … + 2ⁿ = 2ⁿ⁺¹ − 1
+  2⁰ + … + 2ⁿ + 2ⁿ⁺¹ = (2ⁿ⁺¹ − 1) + 2ⁿ⁺¹ = 2·2ⁿ⁺¹ − 1 = 2ⁿ⁺² − 1   ✓</pre>
+</details>
+<p class="zad"><span class="t">e) Hra se sirkami (berou se 1, 2, 3, kdo vezme poslední, vyhrál):</span>Začínáš s 10 sirkami. Kolik vezmeš?</p>
+<details class="recall"><summary>Řešení</summary>
+<p>10 mod 4 = 2, je to N-pozice, vyhraješ. Vezmi <b>2</b>, zbude 8 (P-pozice). Pak vždy doplň soupeřův tah do 4.</p>
+</details>
+<p class="zad"><span class="t">f) Spočítej podle definice:</span><span class="f">Length(cons(3, cons(8, cons(5, nil))))</span></p>
+<details class="recall"><summary>Řešení</summary>
+<pre class="res">= 1 + Length(cons(8, cons(5, nil)))
+= 1 + 1 + Length(cons(5, nil))
+= 1 + 1 + 1 + Length(nil) = 3</pre>
+</details>
+
+<h2>Procvič</h2>
+<div class="quiz" id="q"></div>
+
+<footer class="lesson">
+<p><b>Primární zdroj:</b> přednáška Induktivní definice a důkazy (13. 11. 2026): všechny příklady v lekci jsou z ní.</p>
+<p><b>Další:</b> <a href="0012-zapoctova-pisemka.html">Příprava na zápočtovou písemku</a></p>
+</footer>
+</main>
+<script src="../assets/quiz.js?v=5"></script>
+<script>
+Quiz.mount("q",[
+ {q:"Induktivní definice se skládá z:",
+  a:["báze a indukčního kroku","předpokladů a závěru","modelu a ohodnocení"], ok:0,
+  why:"Báze zadá nejmenší případy, krok zadá větší pomocí menších."},
+ {q:"V důkazu indukcí dokazuješ v kroku:",
+  a:["že φ(n) platí pro n = 0","že z φ(n) plyne φ(n + 1)","že φ(n) neplatí nikdy"], ok:1,
+  why:"Báze je φ(0). Krok je implikace φ(n) ⇒ φ(n + 1) pro libovolné n."},
+ {q:"Předpoklad, že tvrzení platí pro n, se jmenuje:",
+  a:["báze indukce","indukční předpoklad","negovaný závěr"], ok:1,
+  why:"Indukční předpoklad (hypotéza). Z něj v kroku odvodíš tvrzení pro n + 1."},
+ {q:"Definice g : ℝ⁺ → ℝ, kde g(x) se počítá z g(x/2), je:",
+  a:["korektní","nekorektní","tautologie"], ok:1,
+  why:"Půlením kladného čísla se nikdy nedojde k bázi. Nekonečná řada menších případů."},
+ {q:"Kolik tahů potřebují Hanojské věže se 3 disky?",
+  a:["šest tahů","osm tahů","sedm tahů"], ok:2,
+  why:"2³ − 1 = 7."},
+ {q:"Hra se sirkami (1 až 3, poslední vyhrává): které n jsou P-pozice?",
+  a:["n mod 4 = 0","n mod 4 = 1","n mod 3 = 0"], ok:0,
+  why:"0, 4, 8, 12… Z nich každý tah vede na N-pozici."},
+ {q:"Začneš s 1, smíš odečíst 3 nebo umocnit. Proč nikdy nedostaneš 2?",
+  a:["2 je prvočíslo","všechny mají zbytek 1 po dělení 3","nelze umocnit záporné číslo"], ok:1,
+  why:"Strukturální indukcí: 1 má zbytek 1 a oba kroky zbytek 1 zachovají. 2 má zbytek 2."}
+]);
+</script>
+</body>
+</html>
