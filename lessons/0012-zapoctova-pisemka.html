@@ -237,15 +237,30 @@ b) x proti g(y)        → x/g(y)
 
 <p class="zad"><span class="t">8. Rezoluce v PL1 (cv8, cv9)</span>Ověřte rezolucí logickou platnost formule <span class="f">∀x(P(x) ⊃ Q(x)) ⊃ (∃x P(x) ⊃ ∃x Q(x))</span>.</p>
 <details class="recall"><summary>Řešení</summary>
-<p>Ověřuji platnost formule, ne úsudek, takže neguji <b>celou</b> formuli:</p>
-<pre class="res">¬F = ∀x(P(x) ⊃ Q(x)) ∧ ∃x P(x) ∧ ¬∃x Q(x)
+<p>Ověřuji platnost formule, ne úsudek, takže neguji <b>celou</b> formuli a hledám #.</p>
+<p><b>Krok 1: přejmenuji proměnné.</b> Každý kvantifikátor platí jen ve své závorce, takže tři x jsou tři různé proměnné. ∀x platí jen v ∀x(P(x) ⊃ Q(x)), ne v celé formuli.</p>
+<pre class="res">F = ∀x(P(x) ⊃ Q(x)) ⊃ (∃y P(y) ⊃ ∃z Q(z))
 
-1. ¬P(x) ∨ Q(x)
-2. P(a)            ∃x P(x), x → a
-3. ¬Q(y)           ¬∃x Q(x) = ∀y ¬Q(y)
+A = ∀x(P(x) ⊃ Q(x))
+B = ∃y P(y)
+C = ∃z Q(z)
+F má tvar  A ⊃ (B ⊃ C)</pre>
+<p><b>Krok 2: neguji.</b> Dvakrát použiji ¬(X ⊃ Y) = X ∧ ¬Y.</p>
+<pre class="res">¬F = ¬[A ⊃ (B ⊃ C)]
+   = A ∧ ¬(B ⊃ C)
+   = A ∧ B ∧ ¬C
+   = ∀x(P(x) ⊃ Q(x)) ∧ ∃y P(y) ∧ ¬∃z Q(z)</pre>
+<p><b>Krok 3: z každé části klauzule.</b> Části jsou spojené ∧, takže každá dá samostatnou klauzuli.</p>
+<pre class="res">A:  ∀x(P(x) ⊃ Q(x)) = ∀x(¬P(x) ∨ Q(x))    →  1. ¬P(x) ∨ Q(x)
+B:  ∃y P(y), před ∃y žádné ∀ není, y → a   →  2. P(a)
+¬C: ¬∃z Q(z) = ∀z ¬Q(z)                    →  3. ¬Q(z)</pre>
+<p><b>Krok 4: rezoluce.</b></p>
+<pre class="res">1. ¬P(x) ∨ Q(x)
+2. P(a)
+3. ¬Q(z)
 4. Q(a)            1 + 2, x/a
-5. #               3 + 4, y/a</pre>
-<p>Negace je sporná, formule je <b>logicky platná</b>.</p></details>
+5. #               3 + 4, z/a</pre>
+<p>Vyšla #, negace je sporná, formule je <b>logicky platná</b>.</p></details>
 
 <p class="side">Další: <a href="0011-priklady-s-resenim.html">Příklady s řešením</a> · <a href="0009-dalsi-testy.html">Cvičné testy</a> · <a href="../reference/teorie-pojmy.html">Teorie a pojmy</a></p>
 </main>
