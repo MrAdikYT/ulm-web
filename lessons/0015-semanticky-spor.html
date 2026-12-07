@@ -159,7 +159,7 @@ p ⊃ ¬u = 1 ⊃ 1 = 1     sedí</pre>
 <p><b>Další:</b> <a href="0016-upravy-normalni-formy.html">Ekvivalentní úpravy, UDNF a UKNF</a></p>
 </footer>
 </main>
-<script src="../assets/strom.js?v=1"></script>
+<script src="../assets/strom.js?v=2"></script>
 <script>
 Strom.draw("s1",['⊃',0,['∧',1,['p','1!'],['¬',1,['q',0]]],['⊃',0,['¬',1,['p','0!']],['∨',0,['q',0],['p',0]]]],{caption:"Vlevo vyšlo p = 1, vpravo p = 0. To nejde naráz → <b>spor</b> → formule je tautologie."});
 Strom.draw("s2",['⊃',0,['⊃','1!',['p','1@4'],['q','0@4']],['⊃',0,['¬',1,['q',0]],['¬',0,['p',1]]]],{caption:"Zprava vyšlo p = 1, q = 0. Levá implikace má být 1, ale 1 ⊃ 0 = 0 → <b>spor</b>. Tautologie."});
@@ -199,5 +199,6 @@ Quiz.mount("q",[
   why:"De Morgan: negace jde dovnitř a ∨ se změní na ∧."}
 ]);
 </script>
+<script src="../assets/zavorky.js?v=1"></script>
 </body>
 </html>
