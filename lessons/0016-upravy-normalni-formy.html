@@ -72,8 +72,8 @@ table.tt tr.n td{background:var(--bad-soft)}
 <h2>4. UDNF a UKNF z tabulky</h2>
 <p>Ke každému řádku tabulky napiš ÚEK, nebo ÚED:</p>
 <ul>
-<li><b>Řádek s F = 1 → ÚEK do UDNF.</b> Písmeno s 1 opiš, písmeno s 0 dej s ¬. (ÚEK pak vyjde 1 právě v tomhle řádku.)</li>
-<li><b>Řádek s F = 0 → ÚED do UKNF.</b> Naopak: písmeno s 0 opiš, písmeno s 1 dej s ¬. (ÚED pak vyjde 0 právě v tomhle řádku.)</li>
+<li><b>Řádek, kde formule vyjde 1 → ÚEK do UDNF.</b> Písmeno s 1 opiš, písmeno s 0 dej s ¬. (ÚEK pak vyjde 1 právě v tomhle řádku.)</li>
+<li><b>Řádek, kde formule vyjde 0 → ÚED do UKNF.</b> Naopak: písmeno s 0 opiš, písmeno s 1 dej s ¬. (ÚED pak vyjde 0 právě v tomhle řádku.)</li>
 </ul>
 <p>Cvičení 3, 2a: <span class="f">p ≡ ¬q</span></p>
 <table class="tt"><tr><th>p</th><th>q</th><th>¬q</th><th>p ≡ ¬q</th><th>ÚEK</th><th>ÚED</th></tr>
@@ -170,10 +170,10 @@ UDNF: (¬p ∧ ¬q ∧ ¬r) ∨ (¬p ∧ ¬q ∧ r) ∨ (¬p ∧ q ∧ r) ∨ (p
 <script src="../assets/quiz.js?v=5"></script>
 <script>
 Quiz.mount("q",[
- {q:"Řádek tabulky p = 1, q = 0 má F = 1. Co z něj napíšeš do UDNF?",
+ {q:"Řádek tabulky p = 1, q = 0, formule v něm vyjde 1. Co z něj napíšeš do UDNF?",
   a:["<span class='f'>¬p ∧ q</span>","<span class='f'>p ∧ ¬q</span>","<span class='f'>¬p ∨ q</span>"], ok:1,
   why:"UDNF bere řádky s 1. Písmeno s 1 opíšeš, s 0 dáš ¬, spojíš ∧."},
- {q:"Řádek p = 1, q = 0 má F = 0. Co z něj napíšeš do UKNF?",
+ {q:"Řádek p = 1, q = 0, formule v něm vyjde 0. Co z něj napíšeš do UKNF?",
   a:["<span class='f'>¬p ∨ q</span>","<span class='f'>p ∨ ¬q</span>","<span class='f'>p ∧ ¬q</span>"], ok:0,
   why:"UKNF bere řádky s 0 a obráceně: písmeno s 1 dostane ¬, s 0 zůstane, spojíš ∨."},
  {q:"Formule je tautologie. Její UKNF:",
